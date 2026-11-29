@@ -1,25 +1,48 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import { siteConfig } from "./site-config";
+import { siteUrl } from "./site-url";
+
+const title = "Budare Studio | Estudio creativo en Buenos Aires";
+const socialTitle = `${siteConfig.brand} | ${siteConfig.positioning}`;
+
+const organization = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: siteConfig.brand,
+  alternateName: "budare. STUDIO",
+  slogan: siteConfig.tagline,
+  description: siteConfig.description,
+  email: siteConfig.email,
+  telephone: siteConfig.telephone,
+  areaServed: { "@type": "City", name: "Buenos Aires", containedInPlace: { "@type": "Country", name: "Argentina" } },
+  sameAs: [siteConfig.instagramUrl],
+  ...(siteUrl && { url: siteUrl, logo: `${siteUrl}/brand/social/avatar.png` }),
+};
 
 export const metadata: Metadata = {
-  title: "Budare Studio | Marketing Digital y Producción Audiovisual en Buenos Aires",
-  description:
-    "Estudio creativo especializado en marketing digital, estrategia de redes sociales, creación de contenido y producción audiovisual para gastronomía, marcas y negocios en Buenos Aires.",
-  keywords: ["Budare Studio", "marketing digital", "producción audiovisual", "estrategia de redes sociales", "gastronomía", "Buenos Aires"],
+  ...(siteUrl && { metadataBase: new URL(siteUrl), alternates: { canonical: "/" } }),
+  title,
+  description: siteConfig.description,
   openGraph: {
-    title: "Budare Studio — Aquí se cocinan grandes ideas",
-    description:
-      "Estrategia digital, creatividad y producción audiovisual para gastronomía, marcas y negocios locales.",
+    title: socialTitle,
+    description: siteConfig.description,
+    siteName: siteConfig.brand,
+    ...(siteUrl && { url: "/" }),
     locale: "es_AR",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Budare Studio — Aquí se cocinan grandes ideas",
-    description: "Estrategia digital y producción audiovisual en Buenos Aires.",
+    title: socialTitle,
+    description: siteConfig.description,
   },
   icons: {
-    icon: "/brand/favicon/favicon.svg",
+    icon: [
+      { url: "/brand/favicon/favicon.png", sizes: "64x64", type: "image/png" },
+      { url: "/brand/favicon/favicon.svg", type: "image/svg+xml" },
+    ],
+    apple: { url: "/brand/favicon/icon-192.png", sizes: "192x192", type: "image/png" },
   },
 };
 
@@ -29,8 +52,11 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="es">
-      <body>{children}</body>
+    <html lang="es-AR">
+      <body>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organization).replace(/</g, "\\u003c") }} />
+        {children}
+      </body>
     </html>
   );
 }

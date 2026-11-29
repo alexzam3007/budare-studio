@@ -16,6 +16,8 @@ bun dev
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
+Para publicar Budare, configurá `SITE_URL` con el origen HTTPS del sitio en el entorno de build. Se usa para el enlace canónico, el sitemap y las URL absolutas de la vista previa social. En Vercel se puede usar el dominio de producción que provee `VERCEL_PROJECT_PRODUCTION_URL`.
+
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
 ## Learn More

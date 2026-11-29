@@ -1,10 +1,15 @@
+const whatsappNumber = "+54 9 11 2400-2957";
+
 export const siteConfig = {
   brand: "Budare Studio",
   visualId: "b.",
   descriptor: "Digital & Creative Studio",
   tagline: "Aquí se cocinan grandes ideas.",
-  whatsappUrl: "https://wa.me/",
-  instagramUrl: "https://instagram.com/",
-  email: "hola@example.com",
-  location: "Buenos Aires, Argentina",
+  positioning: "Creatividad con raíces.",
+  description: "Estudio creativo en Buenos Aires, Argentina. Estrategia digital, creación de contenido, producción audiovisual y gestión de redes sociales para restaurantes, cafeterías y marcas.",
+  telephone: whatsappNumber,
+  whatsappUrl: `https://wa.me/${whatsappNumber.replace(/\D/g, "")}`,
+  instagramUrl: "https://www.instagram.com/somos.budare/",
+  email: "budarestudio21@gmail.com",
+  location: "CIUDAD AUTÓNOMA DE BUENOS AIRES",
 };
