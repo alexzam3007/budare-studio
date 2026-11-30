@@ -2,6 +2,7 @@
 
 import { ArrowUpRight } from "lucide-react";
 import { useId, useState, type FormEvent } from "react";
+import { PlanPita } from "./pita-character";
 import { serviceGroups } from "./services";
 import { siteConfig } from "./site-config";
 
@@ -35,8 +36,13 @@ export function CustomPlan() {
 
 	return (
 		<article className="plan plan-custom" aria-labelledby={titleId}>
-			<h3 id={titleId}>Personalizado</h3>
-			<p>Elegí los servicios que necesita tu negocio y pedí una cotización por correo.</p>
+			<div className="plan-heading">
+				<div>
+					<h3 id={titleId}>Personalizado</h3>
+					<p>Elegí los servicios que necesita tu negocio y pedí una cotización por correo.</p>
+				</div>
+				<PlanPita tone="personalizado" />
+			</div>
 			<form onSubmit={requestQuote}>
 				<fieldset className="quote-options" disabled={result === "sending"}>
 					<legend>Elegí qué querés incluir</legend>

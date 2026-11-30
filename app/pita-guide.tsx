@@ -34,7 +34,7 @@ export function PitaWelcome({ winking }: { winking: boolean }) {
 	);
 }
 
-export function PitaHelp({ pose, label, message }: { pose: PitaPose; label: string; message: string }) {
+export function PitaHelp({ pose, label, message, showMark }: { pose: PitaPose; label: string; message: string; showMark: boolean }) {
 	const pinned = useRef(false);
 
 	return (
@@ -70,20 +70,25 @@ export function PitaHelp({ pose, label, message }: { pose: PitaPose; label: stri
 				}}
 			>
 				<PitaCharacter pose={pose} />
-				<span className="pita-help-mark" aria-hidden="true">?</span>
+				{showMark && <span className="pita-help-mark" aria-hidden="true">?</span>}
 			</summary>
 			<p className="pita-dialogue pita-section-dialogue">{message}</p>
 		</details>
 	);
 }
 
-export function PitaInSection({ section, label, message }: { section: PitaSection; label: string; message: string }) {
+export function PitaInSection({ section, label, message, showMark = true }: {
+	section: PitaSection;
+	label: string;
+	message: string;
+	showMark?: boolean;
+}) {
 	const ref = useRef<HTMLElement>(null);
-	const seen = useInView(ref, { once: true, amount: 0.25 });
+	const seen = useInView(ref, { once: section !== "seleccion", amount: 0.25 });
 
 	return (
 		<aside className="pita-section-character" ref={ref} data-scroll-reveal data-seen={seen} data-section={section}>
-			<PitaHelp pose={section} label={label} message={message} />
+			<PitaHelp pose={section} label={label} message={message} showMark={showMark} />
 		</aside>
 	);
 }

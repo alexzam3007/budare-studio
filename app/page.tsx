@@ -8,6 +8,7 @@ import manifestoPhoto from "../img/fondo contacto.png";
 import mobileContactBackground from "../img/vertical principal.jpg";
 import { DeveloperCredit } from "./developer-credit";
 import { MethodJourney } from "./method-journey";
+import { PlanPita } from "./pita-character";
 import { PitaInSection, PitaWelcome } from "./pita-guide";
 import { useSectionMotion } from "./scroll-effects";
 import { displayBrand, siteConfig } from "./site-config";
@@ -276,15 +277,14 @@ const steps = [
 ] as const;
 
 const manifesto = [
-	"Creemos en la inteligencia artesanal: en las ideas que nacen de personas, en la creatividad que se trabaja con las manos y en los detalles que hacen que cada marca tenga algo propio para contar.",
+	"Creemos en la inteligencia artesanal. Trabajamos las ideas con las manos y cuidamos los detalles que hacen que cada marca tenga algo propio para contar.",
 	"No perseguimos la viralidad por la viralidad misma. Creemos que una marca no se construye a partir de un contenido que explota un día, sino de una presencia constante, una comunidad activa y una comunicación que genera confianza.",
-	"Tampoco creemos en crear contenido por cumplir con un calendario. Preferimos una buena idea a diez publicaciones sin sentido. Cada pieza tiene que tener un propósito, aportar valor y responder a algo más grande que simplemente estar presentes.",
 	"Porque las redes sociales no son solamente una vidriera: son una oportunidad para construir relaciones, mostrar lo que una marca tiene para ofrecer y acompañar su crecimiento a lo largo del tiempo.",
-	`En ${displayBrand} combinamos estrategia, creatividad y trabajo humano para crear contenido con identidad, gestionar comunidades y construir marcas que conecten hoy y crezcan mañana.`,
 ];
 
 const plans = [
 	{
+		tone: "plata",
 		name: "Plata",
 		description: "Para negocios que buscan comenzar a profesionalizar su presencia digital.",
 		monthly: "8 piezas mensuales",
@@ -298,6 +298,7 @@ const plans = [
 		],
 	},
 	{
+		tone: "oro",
 		name: "Oro",
 		description: "Para negocios que quieren fortalecer su presencia digital con una estrategia constante.",
 		monthly: "12 piezas mensuales",
@@ -312,6 +313,7 @@ const plans = [
 		],
 	},
 	{
+		tone: "diamante",
 		name: "Diamante",
 		description: "Para marcas que necesitan una gestión digital más completa.",
 		monthly: "16 piezas mensuales",
@@ -326,7 +328,7 @@ const plans = [
 			"Reunión de seguimiento",
 		],
 	},
-];
+] as const;
 
 const workingGuide = [
 	{
@@ -651,9 +653,13 @@ export default function Home() {
 
 			<section className="portfolio section-pad" id="trabajo" ref={portfolioRef} data-scene>
 				<div className="portfolio-heading">
-					<p className="eyebrow">02 / Selección</p>
-					<h2 data-scene-title>Ideas que toman forma<TitleDot /></h2>
-					<PitaInSection section="seleccion" label="Selección" message="Estos son algunos de nuestros reels. Deslizá para explorar o elegí una marca." />
+					<div className="portfolio-story">
+						<div className="portfolio-copy">
+							<p className="eyebrow">02 / Selección</p>
+							<h2 data-scene-title>Ideas que toman forma<TitleDot /></h2>
+						</div>
+						<PitaInSection section="seleccion" label="Selección" message="Estos son algunos de nuestros reels. Deslizá para explorar o elegí una marca." />
+					</div>
 					<div className="portfolio-filters" role="group" aria-label="Filtrar proyectos por empresa">
 						{[null, ...projectCompanies].map((company) => (
 							<button
@@ -739,7 +745,7 @@ export default function Home() {
 			</section>
 
 			<section className="process section-pad" id="proceso" data-scene>
-				<MethodJourney steps={steps} scrollY={scrollY}>
+				<MethodJourney steps={steps}>
 					<div className="process-heading">
 						<p className="eyebrow">03 / Método</p>
 						<h2>Toda gran idea tiene su receta<TitleDot /></h2>
@@ -751,11 +757,12 @@ export default function Home() {
 				<div className="pita-section-heading">
 					<div className="about-title">
 						<p className="eyebrow">04 / Manifiesto</p>
-						<h2 data-scene-title>En Budare creemos en el valor de las ideas y en el poder de las conexiones reales<TitleDot /></h2>
+						<h2 data-scene-title>Ideas con intención<TitleDot /></h2>
 					</div>
 					<PitaInSection section="nosotros" label="Manifiesto" message={`Acá podés leer en qué creemos y conocer a Alex y Agus, las dos personas detrás de ${displayBrand}.`} />
 				</div>
 				<div className="manifesto-editorial">
+					<h3 className="manifesto-lead">En Budare creemos en el valor de las ideas y en el poder de las conexiones reales.</h3>
 					<div className="manifesto-image" data-scroll-reveal>
 						<Image src={manifestoPhoto} alt="Agus y Alex en una mesa de restaurante" fill sizes="(max-width: 930px) 94vw, 860px" />
 					</div>
@@ -793,18 +800,20 @@ export default function Home() {
 			</section>
 
 			<section className="plans section-pad" id="planes" data-scene>
-				<div className="pita-section-heading">
-					<div className="plans-heading">
-						<p className="eyebrow">05 / Planes</p>
-						<h2 data-scene-title>Una estrategia para cada etapa de tu negocio<TitleDot /></h2>
-					</div>
-					<PitaInSection section="planes" label="Planes" message="Acá podés comparar qué incluye cada plan y ver cuál va mejor con tu negocio." />
-				</div>
+				<header className="plans-heading">
+					<p className="eyebrow">05 / Planes</p>
+					<h2 data-scene-title>Una estrategia para cada etapa de tu negocio<TitleDot /></h2>
+				</header>
 				<div className="plans-grid" data-scroll-reveal data-scene-items data-horizontal-reveal>
 					{plans.map((plan) => (
 						<article className="plan" key={plan.name}>
-							<h3>{plan.name}</h3>
-							<p>{plan.description}</p>
+							<div className="plan-heading">
+								<div>
+									<h3>{plan.name}</h3>
+									<p>{plan.description}</p>
+								</div>
+								<PlanPita tone={plan.tone} />
+							</div>
 							<div className="plan-deliverables">
 								<p>{plan.monthly}</p>
 								<ul role="list">
@@ -835,11 +844,14 @@ export default function Home() {
 			</section>
 
 			<section className="work-guide section-pad" id="asi-trabajamos" aria-labelledby="work-guide-title" data-scene>
-				<header className="work-guide-heading">
-					<p className="eyebrow">06 / Guía de trabajo</p>
-					<h2 id="work-guide-title" data-scene-title>Así trabajamos<TitleDot /></h2>
-					<p className="work-guide-intro" data-scroll-reveal>Las buenas ideas necesitan organización para convertirse en grandes proyectos.</p>
-				</header>
+				<div className="pita-section-heading">
+					<header className="work-guide-heading">
+						<p className="eyebrow">06 / Guía de trabajo</p>
+						<h2 id="work-guide-title" data-scene-title>Así trabajamos<TitleDot /></h2>
+						<p className="work-guide-intro" data-scroll-reveal>Las buenas ideas necesitan organización para convertirse en grandes proyectos.</p>
+					</header>
+					<PitaInSection section="asi-trabajamos" label="Así trabajamos" message="Tocá una tarjeta para ver cómo trabajamos, desde la primera charla hasta la publicación." />
+				</div>
 				<div className="work-guide-grid" data-scene-items data-horizontal-reveal>
 					{workingGuide.map((entry, index) => (
 						<WorkGuideCard key={entry.title} {...entry} index={index} active={openedGuide === index} onOpen={() => setOpenedGuide(index)} />
@@ -855,7 +867,7 @@ export default function Home() {
 						<p className="eyebrow">Preguntas frecuentes</p>
 						<h2 data-scene-title>Antes de empezar<TitleDot /></h2>
 					</div>
-					<PitaInSection section="preguntas" label="Preguntas frecuentes" message="Tocá una pregunta para abrir la respuesta. Me quedo acá por si te sirve volver." />
+					<PitaInSection section="preguntas" label="Preguntas frecuentes" message="Tocá una pregunta para abrir la respuesta. Me quedo acá por si te sirve volver." showMark={false} />
 				</div>
 				<div className="faq-list accordion-list" data-scroll-reveal data-scene-items>
 					{faqs.map(([question, answer]) => (
@@ -885,7 +897,7 @@ export default function Home() {
 			<footer data-scroll-reveal>
 				<div className="footer-main">
 					<a className="footer-brand" href="#top" aria-label={`${siteConfig.brand}, volver al inicio`}>
-						<Image src="/brand/logos/budare-logotipo-dark.svg" alt="" width={800} height={290} />
+						<Image src="/brand/logos/budare-logotipo-footer.svg" alt="" width={800} height={290} />
 					</a>
 					<div className="footer-contact">
 						<p>{siteConfig.location}</p>
