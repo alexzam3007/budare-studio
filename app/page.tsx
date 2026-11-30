@@ -9,6 +9,7 @@ import mobileContactBackground from "../img/vertical principal.jpg";
 import { DeveloperCredit } from "./developer-credit";
 import { MethodJourney } from "./method-journey";
 import { PlanPita } from "./pita-character";
+import { PlanTip } from "./plan-tip";
 import { PitaInSection, PitaWelcome } from "./pita-guide";
 import { useSectionMotion } from "./scroll-effects";
 import { displayBrand, siteConfig } from "./site-config";
@@ -277,55 +278,72 @@ const steps = [
 ] as const;
 
 const manifesto = [
-	"Creemos en la inteligencia artesanal. Trabajamos las ideas con las manos y cuidamos los detalles que hacen que cada marca tenga algo propio para contar.",
+	"Nuestra forma de trabajar parte de la inteligencia artesanal: darle tiempo a las ideas, cuidar los detalles y encontrar aquello que hace que cada marca tenga algo propio para contar.",
 	"No perseguimos la viralidad por la viralidad misma. Creemos que una marca no se construye a partir de un contenido que explota un día, sino de una presencia constante, una comunidad activa y una comunicación que genera confianza.",
 	"Porque las redes sociales no son solamente una vidriera: son una oportunidad para construir relaciones, mostrar lo que una marca tiene para ofrecer y acompañar su crecimiento a lo largo del tiempo.",
 ];
+
+const showCustomPlan = false;
 
 const plans = [
 	{
 		tone: "plata",
 		name: "Plata",
-		description: "Para negocios que buscan comenzar a profesionalizar su presencia digital.",
-		monthly: "8 piezas mensuales",
-		formats: ["4 Reels", "2 carruseles", "2 publicaciones estáticas"],
+		tag: "Esencial",
+		tip: "Necesito ordenar y profesionalizar mis redes.",
+		monthly: "8 contenidos mensuales",
+		formats: [
+			"2 reels editados a partir de material proporcionado por el cliente.",
+			"2 carruseles o publicaciones gráficas.",
+			"4 secuencias de stories.",
+		],
 		items: [
-			"Planificación y guiones",
-			"Diseño y edición",
-			"Programación y publicación",
-			"Moderación básica",
-			"Seguimiento de métricas",
+			"Planificación estratégica y búsqueda de ideas de contenido.",
+			"Guionado, edición y diseño de piezas.",
+			"Redacción de copies y publicación.",
+			"Moderación de comentarios y mensajes.",
 		],
 	},
 	{
 		tone: "oro",
 		name: "Oro",
-		description: "Para negocios que quieren fortalecer su presencia digital con una estrategia constante.",
-		monthly: "12 piezas mensuales",
-		formats: ["6 Reels", "3 carruseles", "3 publicaciones estáticas"],
+		tag: "En crecimiento",
+		tip: "Quiero mostrar más, generar contenido propio y crecer.",
+		monthly: "12 contenidos mensuales",
+		formats: [
+			"3 reels.",
+			"3 carruseles o publicaciones gráficas.",
+			"6 secuencias de stories.",
+		],
 		items: [
-			"Calendario estratégico",
-			"Guiones y copies",
-			"Jornadas de producción acordadas",
-			"Diseño y edición",
-			"Gestión de comunidad",
-			"Seguimiento de métricas",
+			"Planificación estratégica y búsqueda de ideas de contenido.",
+			"Producción de contenido audiovisual: 1 jornada de hasta 2 horas.",
+			"Guionado, grabación, edición y diseño de piezas.",
+			"Redacción de copies y publicación.",
+			"Moderación de comentarios y mensajes.",
+			"Reporte trimestral de métricas.",
 		],
 	},
 	{
 		tone: "diamante",
 		name: "Diamante",
-		description: "Para marcas que necesitan una gestión digital más completa.",
-		monthly: "16 piezas mensuales",
-		formats: ["8 Reels", "4 carruseles", "4 publicaciones estáticas"],
+		tag: "Experiencia completa",
+		tip: "Quiero delegar y tener una estrategia integral.",
+		monthly: "16 contenidos mensuales",
+		formats: [
+			"4 reels.",
+			"4 carruseles o publicaciones gráficas.",
+			"8 secuencias de stories.",
+		],
 		items: [
-			"Estrategia integral",
-			"Jornadas de producción acordadas",
-			"Dirección creativa",
-			"Diseño y edición",
-			"Gestión de comunidad",
-			"Informe mensual",
-			"Reunión de seguimiento",
+			"Planificación estratégica y búsqueda de ideas de contenido.",
+			"Producción de contenido audiovisual: hasta 2 jornadas de 2 horas cada una.",
+			"Guionado, grabación, edición y diseño de piezas.",
+			"Redacción de copies y publicación.",
+			"Moderación de comentarios y mensajes.",
+			"Creación y configuración de respuestas rápidas.",
+			"Optimización de biografía y perfil de Instagram.",
+			"Reporte mensual de métricas.",
 		],
 	},
 ] as const;
@@ -391,7 +409,7 @@ const workingGuide = [
 	},
 ];
 
-const faqs = [
+const faqs: ReadonlyArray<readonly [question: string, answer: string, link?: string]> = [
 	["¿Con qué tipo de negocios trabajan?", "Nos especializamos hace tres años en el rubro de la gastronomía, pero si nos definimos nos limitamos (como dijo el poeta contemporáneo Chino Darín), así que no tengas miedo en escribirnos y lo vemos juntos!"],
 	["¿Hacen grabaciones presenciales?", "¡Claro que siiii! (Y es lo que más nos divierte)."],
 	["¿Puedo contratar solo producción de contenido?", "Obvio, podés pedirnos contenido UGC y utilizarlo a tu gusto."],
@@ -400,7 +418,7 @@ const faqs = [
 	["¿En qué zonas trabajan?", "Por el momento solo CABA."],
 	["¿Cómo empezamos?", "Nos mandás un mensajito, coordinamos una primera llamada para conocer tus necesidades, establecemos los lineamientos de trabajo y ¡le damos para adelante!"],
 	["¿Emiten factura?", "¡Claro que siiii!"],
-	["¿Con qué equipamiento cuentan?", "iPhone 16 Pro Max, micrófono DJI, flash y trípode Ulanzi."],
+	["¿Con qué equipamiento cuentan?", "iPhone 16 Pro Max, micrófono DJI Mic 2, trípode Ulanzi Mt84 y flash.", "https://meli.la/2u8BCy9"],
 ];
 
 function TitleDot() {
@@ -757,12 +775,12 @@ export default function Home() {
 				<div className="pita-section-heading">
 					<div className="about-title">
 						<p className="eyebrow">04 / Manifiesto</p>
-						<h2 data-scene-title>Ideas con intención<TitleDot /></h2>
+						<h2 data-scene-title>El valor de las buenas ideas<TitleDot /></h2>
 					</div>
 					<PitaInSection section="nosotros" label="Manifiesto" message={`Acá podés leer en qué creemos y conocer a Alex y Agus, las dos personas detrás de ${displayBrand}.`} />
 				</div>
 				<div className="manifesto-editorial">
-					<h3 className="manifesto-lead">En Budare creemos en el valor de las ideas y en el poder de las conexiones reales.</h3>
+					<h3 className="manifesto-lead">En Budare apostamos por las ideas propias, la creatividad y las conexiones reales.</h3>
 					<div className="manifesto-image" data-scroll-reveal>
 						<Image src={manifestoPhoto} alt="Agus y Alex en una mesa de restaurante" fill sizes="(max-width: 930px) 94vw, 860px" />
 					</div>
@@ -805,21 +823,25 @@ export default function Home() {
 					<h2 data-scene-title>Una estrategia para cada etapa de tu negocio<TitleDot /></h2>
 				</header>
 				<div className="plans-grid" data-scroll-reveal data-scene-items data-horizontal-reveal>
-					{plans.map((plan) => (
-						<article className="plan" key={plan.name}>
+					{plans.map((plan, index) => (
+						<article className="plan pack" key={plan.name}>
+							<div className="pack-header">
+								<span className="pack-index">{String(index + 1).padStart(2, "0")} · Pack</span>
+								<div className="pack-labels">
+									<span className="pack-tag">{plan.tag}</span>
+									<PlanTip name={plan.name}>{plan.tip}</PlanTip>
+								</div>
+							</div>
 							<div className="plan-heading">
 								<div>
-									<h3>{plan.name}</h3>
-									<p>{plan.description}</p>
+									<h3 className="pack-name">{plan.name}</h3>
+									<p>{plan.monthly}</p>
 								</div>
 								<PlanPita tone={plan.tone} />
 							</div>
-							<div className="plan-deliverables">
-								<p>{plan.monthly}</p>
-								<ul role="list">
-									{plan.formats.map((format) => <li key={format}>{format}</li>)}
-								</ul>
-							</div>
+							<ul className="pack-formats" role="list">
+								{plan.formats.map((format) => <li key={format}>{format}</li>)}
+							</ul>
 							<ul className="plan-features" role="list">
 								{plan.items.map((item) => (
 									<li key={item}>{item}</li>
@@ -839,8 +861,7 @@ export default function Home() {
 						</article>
 					))}
 				</div>
-				<CustomPlan />
-				<p className="plans-note" data-scroll-reveal>Los servicios pueden personalizarse según las necesidades de cada negocio. La grabación presencial y los servicios adicionales se cotizan según el alcance acordado.</p>
+				{showCustomPlan && <CustomPlan />}
 			</section>
 
 			<section className="work-guide section-pad" id="asi-trabajamos" aria-labelledby="work-guide-title" data-scene>
@@ -867,16 +888,21 @@ export default function Home() {
 						<p className="eyebrow">Preguntas frecuentes</p>
 						<h2 data-scene-title>Antes de empezar<TitleDot /></h2>
 					</div>
-					<PitaInSection section="preguntas" label="Preguntas frecuentes" message="Tocá una pregunta para abrir la respuesta. Me quedo acá por si te sirve volver." showMark={false} />
+					<PitaInSection section="preguntas" label="Preguntas frecuentes" message="Tocá una pregunta para abrir la respuesta." showMark={false} />
 				</div>
 				<div className="faq-list accordion-list" data-scroll-reveal data-scene-items>
-					{faqs.map(([question, answer]) => (
+					{faqs.map(([question, answer, link]) => (
 						<details className="faq-item accordion-item" name="budare-faq" key={question}>
 							<summary>
 								<span>{question}</span>
 								<ChevronDown size={17} aria-hidden="true" />
 							</summary>
 							<p>{answer}</p>
+							{link && (
+								<p className="faq-equipment-link">
+									Como la buena data se comparte, acá te dejamos <a href={link} target="_blank" rel="noreferrer">nuestros elegidos</a>.
+								</p>
+							)}
 						</details>
 					))}
 				</div>
@@ -897,7 +923,7 @@ export default function Home() {
 			<footer data-scroll-reveal>
 				<div className="footer-main">
 					<a className="footer-brand" href="#top" aria-label={`${siteConfig.brand}, volver al inicio`}>
-						<Image src="/brand/logos/budare-logotipo-footer.svg" alt="" width={800} height={290} />
+						<Image src="/brand/logos/budare-logotipo-light.svg" alt="" width={800} height={290} />
 					</a>
 					<div className="footer-contact">
 						<p>{siteConfig.location}</p>

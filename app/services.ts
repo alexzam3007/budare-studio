@@ -17,6 +17,8 @@ export const serviceGroups = [
 			{ id: "grabacion-de-contenido", label: "Grabación de contenido" },
 			{ id: "direccion-creativa", label: "Dirección creativa" },
 			{ id: "edicion-de-videos-y-piezas-audiovisuales", label: "Edición de videos y piezas audiovisuales" },
+			{ id: "cobertura-de-eventos", label: "Cobertura de eventos" },
+			{ id: "contenido-ugc", label: "Contenido UGC" },
 		],
 	},
 	{
