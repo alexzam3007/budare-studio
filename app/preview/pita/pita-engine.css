@@ -1,0 +1,113 @@
+.pita-engine { display: block; width: 100%; max-width: 360px; }
+.pita-engine svg { display: block; width: 100%; height: auto; }
+.pita-engine .engine-cream { fill: var(--brand-secondary); }
+.pita-engine .engine-salmon { fill: var(--brand-salmon); }
+.pita-engine .engine-dough { fill: #f4c779; }
+.pita-engine .engine-rig { transform-origin: 50% 82%; }
+.pita-engine :is(.engine-arm, .engine-leg, .engine-knee, .engine-shoe) { transform-origin: 0 0; }
+.pita-engine .engine-blink { transform-box: fill-box; transform-origin: center; }
+.pita-engine .engine-eye-target { translate: var(--eye-x, 0px) var(--eye-y, 0px); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .pita-engine .engine-eye-target { transition: translate 110ms ease-out; }
+  .pita-engine .engine-rig { animation: pita-engine-idle 3s ease-in-out infinite; }
+  .pita-engine .engine-blink { animation: pita-engine-blink 5s ease-in-out infinite; }
+  .pita-engine[data-state="blink"] .engine-blink { animation: pita-engine-blink-once .32s ease-in-out; }
+  .pita-engine[data-state="wave"] .engine-arm--left { animation: pita-engine-wave 1.65s ease-in-out; }
+  .pita-engine[data-state="walk"] .engine-rig { animation: pita-engine-stride .72s ease-in-out infinite; }
+  .pita-engine[data-state="walk"] .engine-leg { animation: pita-engine-hip .72s ease-in-out infinite; }
+  .pita-engine[data-state="walk"] .engine-knee { animation: pita-engine-knee .72s ease-in-out infinite; }
+  .pita-engine[data-state="walk"] .engine-shoe { animation: pita-engine-toe .72s ease-in-out infinite; }
+  .pita-engine[data-state="walk"] .engine-leg--right,
+  .pita-engine[data-state="walk"] .engine-leg--right :is(.engine-knee, .engine-shoe) { animation-delay: -.36s; }
+  .pita-engine[data-state="walk"] .engine-arm { animation: pita-engine-swing .72s ease-in-out infinite; }
+  .pita-engine[data-state="walk"] .engine-arm--left { animation-delay: -.36s; }
+  .pita-engine[data-state="celebrate"] .engine-rig { animation: pita-engine-celebrate 1.5s ease-in-out; }
+  .pita-engine[data-state="celebrate"] .engine-arm--left { animation: pita-engine-cheer-left 1.5s ease-in-out; }
+  .pita-engine[data-state="celebrate"] .engine-arm--right { animation: pita-engine-cheer-right 1.5s ease-in-out; }
+  .pita-engine[data-visible="false"] * { animation-play-state: paused !important; }
+}
+
+@keyframes pita-engine-idle {
+  50% { transform: translateY(-2px) rotate(-1deg); }
+}
+@keyframes pita-engine-blink {
+  0%, 92%, 98%, 100% { transform: scaleY(1); }
+  95%, 96% { transform: scaleY(.1); }
+}
+@keyframes pita-engine-blink-once {
+  0%, 100% { transform: scaleY(1); }
+  42%, 55% { transform: scaleY(.1); }
+}
+@keyframes pita-engine-wave {
+  0%, 100% { transform: rotate(0); }
+  18%, 50%, 77% { transform: rotate(19deg); }
+  34%, 64%, 89% { transform: rotate(-10deg); }
+}
+@keyframes pita-engine-stride {
+  0%, 50%, 100% { transform: translateY(0); }
+  24%, 74% { transform: translateY(-5px); }
+}
+@keyframes pita-engine-hip {
+  0%, 100% { transform: rotate(22deg); }
+  50% { transform: rotate(-24deg); }
+  77% { transform: rotate(-3deg); }
+}
+@keyframes pita-engine-knee {
+  0%, 100% { transform: rotate(-5deg); }
+  50% { transform: rotate(8deg); }
+  73% { transform: rotate(40deg); }
+}
+@keyframes pita-engine-toe {
+  0%, 100% { transform: rotate(-7deg); }
+  46% { transform: rotate(17deg); }
+  76% { transform: rotate(-21deg); }
+}
+@keyframes pita-engine-swing {
+  0%, 100% { transform: rotate(-8deg); }
+  50% { transform: rotate(9deg); }
+}
+@keyframes pita-engine-celebrate {
+  0%, 43%, 82%, 100% { transform: translateY(0); }
+  23%, 62% { transform: translateY(-17px) rotate(-4deg); }
+  47%, 86% { transform: scale(1.025, .975); }
+}
+@keyframes pita-engine-cheer-left {
+  0%, 100% { transform: rotate(0); }
+  23%, 62% { transform: rotate(24deg); }
+}
+@keyframes pita-engine-cheer-right {
+  0%, 100% { transform: rotate(0); }
+  23%, 62% { transform: rotate(-74deg); }
+}
+
+.pita-review { min-height: 100svh; padding: clamp(24px, 5vw, 72px) 6vw; background: var(--brand-primary); color: var(--brand-secondary); }
+.pita-review-inner { max-width: 1040px; margin-inline: auto; }
+.pita-review-back { --focus: var(--brand-accent); display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: .24em; }
+.pita-review h1 { margin: 16px 0 0; font-family: var(--font-heading); font-size: clamp(42px, 8vw, 88px); font-weight: 500; letter-spacing: -.055em; line-height: 1; }
+.pita-review h1 + p { margin: 14px 0 26px; }
+.pita-review-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.pita-review-panel, .pita-review-small { padding: clamp(14px, 2.5vw, 25px); border-radius: 16px; background: var(--brand-secondary); color: var(--brand-primary); }
+.pita-review h2 { font-family: var(--font-heading); font-size: clamp(21px, 3vw, 28px); font-weight: 500; }
+.pita-review-panel > p { font-size: 14px; }
+.pita-review-stage { display: grid; justify-items: center; align-items: center; aspect-ratio: 1; max-width: 360px; margin-inline: auto; }
+.pita-review-stage img { display: block; width: 91%; height: auto; }
+.pita-review-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.pita-review-actions button { min-height: 44px; padding: 0 12px; border: 1px solid currentColor; border-radius: 30px; font-size: 13px; cursor: pointer; }
+.pita-review-actions button[aria-pressed="true"] { background: var(--brand-accent); }
+.pita-review-actions button:focus-visible { outline: 2px solid var(--brand-primary); outline-offset: 2px; }
+.pita-review-pointer, .pita-review-reduced { margin-top: 12px; font-size: 14px; }
+.pita-review-reduced { display: none; }
+.pita-review-small { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 16px; }
+.pita-review-small .pita-engine { width: 120px; }
+
+@media (max-width: 640px) {
+  .pita-review-grid { grid-template-columns: minmax(0, 1fr); }
+  .pita-review-pointer { display: none; }
+}
+@media (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .pita-review-pointer { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pita-review-reduced { display: block; }
+}

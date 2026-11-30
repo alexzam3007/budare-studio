@@ -1,124 +1,89 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { motion, useMotionValueEvent, useTransform, type MotionValue } from "framer-motion";
-import { ArrowDownRight, Minus, Plus, Volume2 } from "lucide-react";
-import { PitaCharacter } from "./pita-character";
+import { useRef, useState } from "react";
+import { useInView } from "framer-motion";
+import { PitaCharacter, type PitaPose, type PitaSection } from "./pita-character";
+import { siteConfig } from "./site-config";
 
-const chapters = [
-	{ id: "servicios", title: "Servicios", message: "Acá vas a ver cómo unimos estrategia, contenido y producción para darle forma a tu marca." },
-	{ id: "trabajo", title: "Selección", message: "Estos son algunos de nuestros reels. Deslizá para explorar o elegí una marca." },
-	{ id: "proceso", title: "Método", message: "Te cuento cómo pasamos de conocer tu negocio a publicar y medir lo que funciona." },
-	{ id: "nosotros", title: "Nosotros", message: "Te presento a Alex y Agus, las dos personas detrás de Budare." },
-	{ id: "planes", title: "Planes", message: "Acá podés comparar qué incluye cada plan y ver cuál va mejor con tu negocio." },
-	{ id: "preguntas", title: "Preguntas frecuentes", message: "Llegamos. Tocá una pregunta para abrir la respuesta. Me quedo acá por si te sirve volver." },
-] as const;
+export function PitaWelcome({ winking }: { winking: boolean }) {
+	const ref = useRef<HTMLElement>(null);
+	const seen = useInView(ref, { once: true, amount: 0.2 });
+	const inView = useInView(ref, { amount: 0.2 });
+	const [waveReady, setWaveReady] = useState(false);
 
-const faqIndex = chapters.length - 1;
-
-function speak(text: string) {
-	if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) return;
-	window.speechSynthesis.cancel();
-	const utterance = new SpeechSynthesisUtterance(text);
-	utterance.lang = "es-AR";
-	utterance.rate = 0.95;
-	utterance.pitch = 1.12;
-	window.speechSynthesis.speak(utterance);
-}
-
-function PitaSpeakButton({ text, label = "Escuchar a PITA" }: { text: string; label?: string }) {
 	return (
-		<button className="pita-speak" type="button" onClick={() => speak(text)} aria-label={label}>
-			<Volume2 size={15} aria-hidden="true" />
-			<span>Escuchar</span>
-		</button>
-	);
-}
-
-function chapterInView(sections: (HTMLElement | null)[]) {
-	const readingLine = Math.min(96, window.innerHeight * 0.15);
-	return sections.findLastIndex((section) =>
-		section !== null && section.getBoundingClientRect().top <= readingLine
-	);
-}
-
-export function usePitaChapter(scrollY: MotionValue<number>) {
-	const sections = useRef<(HTMLElement | null)[]>([]);
-	const [chapter, setChapter] = useState(-1);
-
-	useEffect(() => {
-		sections.current = chapters.map(({ id }) => document.getElementById(id));
-		const update = () => setChapter(chapterInView(sections.current));
-		const frame = requestAnimationFrame(update);
-		window.addEventListener("resize", update);
-		return () => {
-			cancelAnimationFrame(frame);
-			window.removeEventListener("resize", update);
-		};
-	}, []);
-
-	useMotionValueEvent(scrollY, "change", () => {
-		const next = chapterInView(sections.current);
-		if (next !== chapter) setChapter(next);
-	});
-
-	return chapter;
-}
-
-export function PitaWelcome({ traveling }: { traveling: boolean }) {
-	const welcome = "¡Hola! Soy PITA. Te doy la bienvenida a Budare Studio. Somos un estudio creativo de Buenos Aires. Hacemos estrategia, contenido, producción audiovisual y redes sociales.";
-	return (
-		<section className="pita-intro" data-traveling={traveling} aria-labelledby="pita-title">
-			<div className="pita-stage"><PitaCharacter /></div>
-			<div className="pita-caption">
+		<aside className="pita-intro" ref={ref} data-scroll-reveal data-seen={seen && waveReady} data-waving={inView && !winking} data-winking={winking} aria-labelledby="pita-title">
+			<div className="pita-stage">
+				<svg className="pita-orbits" viewBox="0 0 400 400" aria-hidden="true">
+					<path className="pita-orbit pita-orbit-upper" pathLength="1" d="M31 158C58 72 169 31 266 49C291 54 314 64 330 74" />
+					<path className="pita-orbit pita-orbit-lower" pathLength="1" d="M67 331C122 366 240 373 330 316C352 302 365 285 374 268" />
+					<g className="pita-orbit-points">
+						<rect x="28" y="155" width="6" height="6" />
+						<rect x="326" y="70" width="8" height="8" />
+						<rect x="63" y="327" width="8" height="8" />
+						<rect x="371" y="265" width="6" height="6" />
+					</g>
+				</svg>
+				<PitaCharacter pose="saludo" onWaveReady={() => setWaveReady(true)} />
+			</div>
+			<div className="pita-caption pita-dialogue">
 				<h2 id="pita-title">¡Hola! Soy PITA.</h2>
-				<p>Te doy la bienvenida a Budare Studio. Somos un estudio creativo de Buenos Aires. Hacemos estrategia, contenido, producción audiovisual y redes sociales.</p>
-				<div className="pita-caption-actions">
-					<PitaSpeakButton text={welcome} />
-					<a className="pita-link" href="#servicios">Vení, te muestro <ArrowDownRight size={15} aria-hidden="true" /></a>
-				</div>
+				<p>Te doy la bienvenida a <span className="brand-name">{siteConfig.brand}</span>. ¿Necesitás ayuda? Hacé clic o tocá mi imagen en la sección que quieras explorar.</p>
 			</div>
-		</section>
+		</aside>
 	);
 }
 
-export function PitaCompanion({ chapter, progress, hidden }: { chapter: number; progress: MotionValue<number>; hidden: boolean }) {
-	const [minimized, setMinimized] = useState(false);
-	const y = useTransform(progress, [0.12, 0.8], [0, -36]);
-	const current = chapters[chapter];
-
-	useEffect(() => {
-		window.speechSynthesis?.cancel();
-	}, [chapter, hidden, minimized]);
-
-	if (!current || chapter === faqIndex || hidden) return null;
+export function PitaHelp({ pose, label, message }: { pose: PitaPose; label: string; message: string }) {
+	const pinned = useRef(false);
 
 	return (
-		<motion.aside className="pita-companion" data-minimized={minimized} aria-label="PITA, tu guía" style={{ y }}>
-			<div className="pita-companion-art"><PitaCharacter alt="" sizes="68px" /></div>
-			<div id="pita-guide-message" className="pita-companion-message" hidden={minimized}>
-				<div className="pita-message-enter" key={current.id}>
-					<p className="eyebrow">PITA · {current.title}</p>
-					<p>{current.message}</p>
-					<PitaSpeakButton text={`PITA. ${current.title}. ${current.message}`} label={`Escuchar explicación de ${current.title}`} />
-				</div>
-			</div>
-			<button type="button" className="pita-companion-toggle" aria-label={minimized ? "Mostrar el mensaje de PITA" : "Minimizar a PITA"} aria-expanded={!minimized} aria-controls="pita-guide-message" onClick={() => setMinimized(!minimized)}>
-				{minimized ? <Plus size={16} aria-hidden="true" /> : <Minus size={16} aria-hidden="true" />}
-			</button>
-		</motion.aside>
+		<details
+			className="pita-help"
+			name="pita-guide"
+			onPointerEnter={(event) => {
+				if (event.pointerType === "mouse") event.currentTarget.open = true;
+			}}
+			onPointerLeave={(event) => {
+				if (event.pointerType === "mouse" && !pinned.current) event.currentTarget.open = false;
+			}}
+			onToggle={(event) => {
+				if (!event.currentTarget.open) pinned.current = false;
+			}}
+			onKeyDown={(event) => {
+				const disclosure = event.currentTarget;
+				if (event.key === "Escape" && disclosure.open) {
+					pinned.current = false;
+					disclosure.open = false;
+					disclosure.querySelector("summary")?.focus();
+				}
+			}}
+		>
+			<summary
+				aria-label={`Ayuda de PITA en ${label}`}
+				onClick={(event) => {
+					const disclosure = event.currentTarget.closest("details");
+					if (!disclosure) return;
+					event.preventDefault();
+					pinned.current = !(disclosure.open && pinned.current);
+					disclosure.open = pinned.current;
+				}}
+			>
+				<PitaCharacter pose={pose} />
+				<span className="pita-help-mark" aria-hidden="true">?</span>
+			</summary>
+			<p className="pita-dialogue pita-section-dialogue">{message}</p>
+		</details>
 	);
 }
 
-export function PitaFaq() {
+export function PitaInSection({ section, label, message }: { section: PitaSection; label: string; message: string }) {
+	const ref = useRef<HTMLElement>(null);
+	const seen = useInView(ref, { once: true, amount: 0.25 });
+
 	return (
-		<aside className="pita-faq" aria-label="PITA en preguntas frecuentes">
-			<div className="pita-faq-art"><PitaCharacter alt="" sizes="120px" /></div>
-			<div className="pita-faq-message">
-				<p className="eyebrow">PITA</p>
-				<p>{chapters[faqIndex].message}</p>
-				<PitaSpeakButton text={chapters[faqIndex].message} label="Escuchar a PITA en preguntas frecuentes" />
-			</div>
+		<aside className="pita-section-character" ref={ref} data-scroll-reveal data-seen={seen} data-section={section}>
+			<PitaHelp pose={section} label={label} message={message} />
 		</aside>
 	);
 }

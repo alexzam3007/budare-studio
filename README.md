@@ -34,3 +34,14 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+## Cotización del plan Personalizado
+
+El configurador suma las tarifas de los servicios seleccionados y envía por correo el detalle y el total. Configurá estas variables en el entorno del servidor:
+
+- `BUDARE_QUOTE_PRICES` contiene un objeto JSON que asigna a cada ID de `app/services.ts` su tarifa en unidades monetarias menores, por ejemplo centavos para ARS.
+- `BUDARE_QUOTE_CURRENCY` contiene el código ISO de la moneda.
+- `BUDARE_QUOTE_FROM` contiene una dirección remitente de un dominio verificado en Resend.
+- `RESEND_API_KEY` contiene la clave del proveedor de correo.
+
+Si falta configurar el envío o alguna de las tarifas seleccionadas, el configurador ofrece consultar por correo con la selección ya incluida.

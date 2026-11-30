@@ -1,14 +1,18 @@
 "use client";
 
-import { AnimatePresence, motion, MotionConfig, useScroll } from "framer-motion";
+import { AnimatePresence, motion, MotionConfig, useScroll, useTransform } from "framer-motion";
 import { ArrowDownRight, ArrowUpRight, ChevronDown, Menu, Play, X } from "lucide-react";
 import Image, { getImageProps } from "next/image";
-import { useEffect, useRef, useState, type KeyboardEvent } from "react";
+import { useEffect, useId, useRef, useState, type KeyboardEvent, type MouseEvent } from "react";
+import manifestoPhoto from "../img/fondo contacto.png";
 import mobileContactBackground from "../img/vertical principal.jpg";
 import { DeveloperCredit } from "./developer-credit";
-import { PitaCompanion, PitaFaq, PitaWelcome, usePitaChapter } from "./pita-guide";
+import { MethodJourney } from "./method-journey";
+import { PitaInSection, PitaWelcome } from "./pita-guide";
 import { useSectionMotion } from "./scroll-effects";
-import { siteConfig } from "./site-config";
+import { displayBrand, siteConfig } from "./site-config";
+import { serviceGroups } from "./services";
+import { CustomPlan } from "./custom-plan";
 
 function ContactBackground() {
 	const options = { alt: "", fill: true, sizes: "100vw" };
@@ -28,77 +32,9 @@ const navItems = [
 	["Servicios", "#servicios"],
 	["Proyectos", "#trabajo"],
 	["Nuestro proceso", "#proceso"],
-	["Nosotros", "#nosotros"],
+	["Manifiesto", "#nosotros"],
 	["Planes", "#planes"],
 	["Contacto", "#contacto"],
-];
-
-const serviceGroups = [
-	{
-		number: "01",
-		title: "Budare Strategy",
-		subtitle: "Estrategia digital",
-		items: [
-			"Auditoría de redes sociales",
-			"Análisis de marca",
-			"Definición de objetivos",
-			"Pilares de contenido",
-			"Planificación estratégica",
-			"Calendarios editoriales",
-		],
-	},
-	{
-		number: "02",
-		title: "Budare Content",
-		subtitle: "Creatividad y contenido",
-		items: [
-			"Desarrollo de ideas",
-			"Storytelling",
-			"Guiones para Reels",
-			"Copywriting",
-			"Diseño de carruseles",
-			"Contenido para historias",
-		],
-	},
-	{
-		number: "03",
-		title: "Budare Production",
-		subtitle: "Producción audiovisual",
-		items: [
-			"Grabación presencial",
-			"Fotografía de productos",
-			"Dirección creativa",
-			"Producción de Reels",
-			"Edición audiovisual",
-			"Adaptación de formatos",
-		],
-	},
-	{
-		number: "04",
-		title: "Budare Social",
-		subtitle: "Gestión de redes",
-		items: [
-			"Programación de contenido",
-			"Publicación",
-			"Community Management",
-			"Gestión de comentarios",
-			"Moderación de mensajes",
-			"Seguimiento de la comunidad",
-		],
-	},
-	{
-		number: "05",
-		title: "Budare Insights",
-		subtitle: "Análisis y optimización",
-		items: [
-			"Métricas de rendimiento",
-			"Alcance e interacciones",
-			"Análisis de contenido",
-			"Informes",
-			"Oportunidades",
-			"Optimización de estrategias",
-		],
-	},
 ];
 
 const projects = [
@@ -332,16 +268,24 @@ function ReelDialog({ project, onClose }: { project: (typeof projects)[number]; 
 }
 
 const steps = [
-	["Descubrimos", "Conocemos tu negocio y tus objetivos."],
-	["Planificamos", "Definimos qué comunicar y cuándo."],
-	["Producimos", "Creamos ideas y guiones para tus fotos y videos."],
-	["Publicamos", "Distribuimos el contenido según el plan."],
-	["Evolucionamos", "Medimos resultados y ajustamos la estrategia."],
+	["Descubrimos", "Cafecito en mano y nos ponemos a charlar sobre tu negocio para entenderlo en profundidad", "descubrimos"],
+	["Planificamos", "Definimos qué, cómo y cuándo comunicar", "planificamos"],
+	["Producimos", "Spoiler: la parte más divertida (; nos ponemos manos a la obra y le damos play", "producimos"],
+	["Publicamos", "Editamos y dejamos todo listo para distribuir el contenido según lo que planificamos", "publicamos"],
+	["Evolucionamos", "Lo que no se mide no se mejora (: es la parte más aburrida pero la más importante porque nos ayuda a ajustar la estrategia", "evolucionamos"],
+] as const;
+
+const manifesto = [
+	"Creemos en la inteligencia artesanal: en las ideas que nacen de personas, en la creatividad que se trabaja con las manos y en los detalles que hacen que cada marca tenga algo propio para contar.",
+	"No perseguimos la viralidad por la viralidad misma. Creemos que una marca no se construye a partir de un contenido que explota un día, sino de una presencia constante, una comunidad activa y una comunicación que genera confianza.",
+	"Tampoco creemos en crear contenido por cumplir con un calendario. Preferimos una buena idea a diez publicaciones sin sentido. Cada pieza tiene que tener un propósito, aportar valor y responder a algo más grande que simplemente estar presentes.",
+	"Porque las redes sociales no son solamente una vidriera: son una oportunidad para construir relaciones, mostrar lo que una marca tiene para ofrecer y acompañar su crecimiento a lo largo del tiempo.",
+	`En ${displayBrand} combinamos estrategia, creatividad y trabajo humano para crear contenido con identidad, gestionar comunidades y construir marcas que conecten hoy y crezcan mañana.`,
 ];
 
 const plans = [
 	{
-		name: "Esencial",
+		name: "Plata",
 		description: "Para negocios que buscan comenzar a profesionalizar su presencia digital.",
 		monthly: "8 piezas mensuales",
 		formats: ["4 Reels", "2 carruseles", "2 publicaciones estáticas"],
@@ -354,7 +298,7 @@ const plans = [
 		],
 	},
 	{
-		name: "Growth",
+		name: "Oro",
 		description: "Para negocios que quieren fortalecer su presencia digital con una estrategia constante.",
 		monthly: "12 piezas mensuales",
 		formats: ["6 Reels", "3 carruseles", "3 publicaciones estáticas"],
@@ -368,7 +312,7 @@ const plans = [
 		],
 	},
 	{
-		name: "Integral",
+		name: "Diamante",
 		description: "Para marcas que necesitan una gestión digital más completa.",
 		monthly: "16 piezas mensuales",
 		formats: ["8 Reels", "4 carruseles", "4 publicaciones estáticas"],
@@ -384,23 +328,183 @@ const plans = [
 	},
 ];
 
-const faqs = [
-	["¿Con qué tipo de negocios trabajan?", "Trabajamos con gastronomía, restaurantes, cafeterías, comercios locales y marcas que buscan una comunicación digital estratégica y consistente."],
-	["¿Hacen grabaciones presenciales?", "Sí. Las jornadas de producción pueden incluirse en los planes acordados y se coordinan según las necesidades de cada proyecto."],
-	["¿Podés contratar solo producción de contenido?", "Sí. Podés contratar los servicios de forma personalizada según el alcance que necesites."],
-	["¿Cómo funciona la aprobación de las publicaciones?", "Presentamos los contenidos para que los revises y aplicamos los ajustes acordados antes de programar y publicar."],
-	["¿Los planes incluyen publicidad paga?", "No. La pauta publicitaria y los servicios adicionales se cotizan por separado, salvo acuerdo específico."],
-	["¿Podés pedir un servicio personalizado?", "Sí. Diseñamos propuestas ajustadas a tus objetivos, tiempos y necesidades particulares."],
-	["¿En qué zonas trabajan?", "Tenemos base en Buenos Aires y coordinamos proyectos presenciales y trabajo remoto según corresponda."],
-	["¿Cómo empezamos?", "Escribinos contándonos qué hace especial a tu negocio y qué objetivo querés alcanzar."],
+const workingGuide = [
+	{
+		title: "Primero, nos conocemos.",
+		paragraphs: [
+			"Todo empieza con un formulario para que podamos conocer tu negocio, entender tus necesidades y empezar a entrar en terreno. Después coordinamos una meet para conversar, definir objetivos y establecer los lineamientos de trabajo.",
+		],
+	},
+	{
+		title: "Planificamos antes de crear.",
+		paragraphs: [
+			"Trabajamos con un mes de anticipación. Durante el mes en curso desarrollamos la estrategia y el calendario de contenidos del mes siguiente.",
+			"Te presentamos las ideas, los formatos, los enfoques y los objetivos de cada pieza para que sepas qué vamos a comunicar y por qué. Una vez aprobado el calendario, pasamos a la siguiente etapa.",
+		],
+	},
+	{
+		title: "¡Manos a la obra!",
+		paragraphs: [
+			"Con las ideas aprobadas, comenzamos la producción. Según el pack que hayas elegido, podemos encargarnos de las grabaciones presenciales o trabajar con el material que nos proporciones.",
+			"Después viene la edición de los videos, el diseño de las piezas gráficas y el desarrollo de los copies. Cada contenido contempla hasta dos rondas de correcciones.",
+		],
+	},
+	{
+		title: "Aprobamos y salimos a jugar.",
+		paragraphs: [
+			"Te presentamos los contenidos terminados para su revisión y aprobación final. Una vez aprobados y con el servicio abonado, dejamos todo listo para su publicación.",
+		],
+	},
+	{
+		title: "¿Cómo trabajamos con los pagos?",
+		paragraphs: [
+			"El primer mes trabajamos con una modalidad 50/50: abonás el 50% al comenzar y el 50% restante antes de la entrega final o publicación de los contenidos.",
+			"A partir del segundo mes, trabajamos con pago anticipado. Cada vez que presentamos el calendario de contenidos del período siguiente, se abona el 100% del servicio para dar comienzo a la producción.",
+			"Así podemos organizar los tiempos, reservar los espacios de trabajo y dedicarnos a crear sin dejar nada librado a último momento.",
+		],
+	},
+	{
+		title: "Si tu pack incluye gestión de comunidad…",
+		paragraphs: [
+			"¡También estamos del otro lado de la pantalla!",
+			"La moderación de comentarios y mensajes directos se realiza de lunes a viernes, de 11 a 13 h y de 16 a 18 h. Los mensajes recibidos fuera de esos horarios se responden durante el próximo bloque de moderación disponible.",
+			"Eso sí: no realizamos atención al cliente. Los reclamos, las reservas, las consultas comerciales y las ventas se derivan al equipo correspondiente de tu negocio.",
+		],
+	},
+	{
+		title: "Para que todo fluya, necesitamos trabajar en equipo.",
+		paragraphs: [
+			"Los tiempos de entrega de materiales, revisiones y aprobaciones son fundamentales para cumplir con el calendario.",
+			"Si el material o las aprobaciones no llegan en los plazos acordados, las publicaciones afectadas podrán reprogramarse según nuestra disponibilidad. Esto no modifica el compromiso de pago del servicio contratado, ya que la planificación y el trabajo correspondiente se realizaron en tiempo y forma.",
+			"Los contenidos pendientes no se trasladan automáticamente al período siguiente.",
+			"Si contrataste gestión de comunidad, la moderación continúa durante todo el período acordado, independientemente de que haya publicaciones nuevas o demoras en la producción.",
+		],
+	},
+	{
+		title: "Cada marca tiene su propia voz.",
+		paragraphs: [
+			"Queremos que la comunicación se sienta auténtica y represente a tu negocio. Por eso, si todavía no tenés un manual de tono y voz, vamos a construir uno juntos.",
+			"También vamos a necesitar que nos compartas las preguntas frecuentes de tu negocio y sus respectivas respuestas. Nadie conoce mejor tu producto o servicio que vos, y queremos que esa información llegue a tu comunidad de la manera correcta.",
+		],
+	},
 ];
+
+const faqs = [
+	["¿Con qué tipo de negocios trabajan?", "Nos especializamos hace tres años en el rubro de la gastronomía, pero si nos definimos nos limitamos (como dijo el poeta contemporáneo Chino Darín), así que no tengas miedo en escribirnos y lo vemos juntos!"],
+	["¿Hacen grabaciones presenciales?", "¡Claro que siiii! (Y es lo que más nos divierte)."],
+	["¿Puedo contratar solo producción de contenido?", "Obvio, podés pedirnos contenido UGC y utilizarlo a tu gusto."],
+	["¿Los planes incluyen publicidad paga?", "No ): No trabajamos con pauta, todo el contenido es orgánico (y por ende sus resultados)."],
+	["¿Puedo pedir un servicio personalizado?", "Pensamos packs cerrados que consideramos funcionales, pero si no se ajustan a tus necesidades obvio podés pedirnos tu servicio personalizado (;"],
+	["¿En qué zonas trabajan?", "Por el momento solo CABA."],
+	["¿Cómo empezamos?", "Nos mandás un mensajito, coordinamos una primera llamada para conocer tus necesidades, establecemos los lineamientos de trabajo y ¡le damos para adelante!"],
+	["¿Emiten factura?", "¡Claro que siiii!"],
+	["¿Con qué equipamiento cuentan?", "iPhone 16 Pro Max, micrófono DJI, flash y trípode Ulanzi."],
+];
+
+function TitleDot() {
+	return <span className="title-dot"><span className="sr-only">.</span></span>;
+}
+
+function ServiceCard({ group, index }: { group: (typeof serviceGroups)[number]; index: number }) {
+	return (
+		<article className="service" data-service-scroll>
+			<div className="service-head">
+				<span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+				<h3>{group.title[0]}<br />{group.title[1]}</h3>
+			</div>
+			<ul role="list">{group.items.map((item) => <li key={item.id}>{item.label}</li>)}</ul>
+		</article>
+	);
+}
+
+function WorkGuideCard({ title, paragraphs, index, active, onOpen }: (typeof workingGuide)[number] & {
+	index: number;
+	active: boolean;
+	onOpen: () => void;
+}) {
+	const [hovered, setHovered] = useState(false);
+	const number = String(index + 1).padStart(2, "0");
+	const flipped = hovered || active;
+
+	return (
+		<article
+			className="work-guide-card"
+			data-flipped={flipped}
+			onPointerEnter={(event) => {
+				if (event.pointerType === "mouse") setHovered(true);
+			}}
+			onPointerLeave={() => setHovered(false)}
+			onKeyDown={(event) => {
+				if (event.key === "Escape") setHovered(false);
+			}}
+		>
+			<div className="work-guide-flip" aria-hidden="true">
+				<div className="work-guide-face work-guide-front" aria-hidden={flipped}>
+					<span className="work-guide-index">{number}.</span>
+					<div>
+						<h3>{title}</h3>
+						<p className="work-guide-action">Ver detalles <ArrowUpRight size={15} aria-hidden="true" /></p>
+					</div>
+				</div>
+				<div className="work-guide-face work-guide-back" aria-hidden={!flipped}>
+					<div className="work-guide-card-title"><span>{number}.</span><h3>{title}</h3></div>
+					<p className="work-guide-excerpt">{paragraphs[0]}</p>
+					<p className="work-guide-action">Leer completo <ArrowUpRight size={15} aria-hidden="true" /></p>
+				</div>
+			</div>
+			<button
+				className="work-guide-toggle"
+				type="button"
+				aria-haspopup="dialog"
+				aria-label={`Leer completo ${number}. ${title}`}
+				onClick={onOpen}
+			/>
+		</article>
+	);
+}
+
+function WorkGuideDialog({ index, onClose }: { index: number; onClose: () => void }) {
+	const dialog = useRef<HTMLDialogElement>(null);
+	const titleId = useId();
+	const { title, paragraphs } = workingGuide[index];
+
+	useEffect(() => {
+		const modal = dialog.current;
+		if (modal && !modal.open) modal.showModal();
+		const previousOverflow = document.body.style.overflow;
+		document.body.style.overflow = "hidden";
+		return () => { document.body.style.overflow = previousOverflow; };
+	}, []);
+
+	return (
+		<dialog ref={dialog} className="work-guide-dialog" aria-labelledby={titleId} onClose={onClose}
+			onClick={(event) => {
+				if (event.target === event.currentTarget) event.currentTarget.close();
+			}}>
+			<div className="work-guide-dialog-content">
+				<div className="work-guide-dialog-heading">
+					<div>
+						<p className="work-guide-dialog-index">{String(index + 1).padStart(2, "0")}.</p>
+						<h3 id={titleId}>{title}</h3>
+					</div>
+					<button type="button" className="work-guide-dialog-close" aria-label="Cerrar detalles" onClick={() => dialog.current?.close()}>
+						<X size={20} aria-hidden="true" />
+					</button>
+				</div>
+				{paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+			</div>
+		</dialog>
+	);
+}
 
 export default function Home() {
 	const [menuOpen, setMenuOpen] = useState(false);
+	const [winking, setWinking] = useState(false);
 	const [companyFilter, setCompanyFilter] = useState<string | null>(null);
 	const [preparePosters, setPreparePosters] = useState(false);
 	const [activePreview, setActivePreview] = useState<string | null>(null);
 	const [openedReel, setOpenedReel] = useState<(typeof projects)[number] | null>(null);
+	const [openedGuide, setOpenedGuide] = useState<number | null>(null);
 
 	const whatsapp = (message: string) => `${siteConfig.whatsappUrl}?text=${encodeURIComponent(message)}`;
 
@@ -409,12 +513,36 @@ export default function Home() {
 	const pageRef = useRef<HTMLElement>(null);
 	const menuToggle = useRef<HTMLButtonElement>(null);
 	const mobileMenu = useRef<HTMLElement>(null);
-	const { scrollY, scrollYProgress } = useScroll();
-	const pitaChapter = usePitaChapter(scrollY);
+	const winkTimer = useRef<number | null>(null);
+	const { scrollY } = useScroll();
+	const heroDrift = useTransform(scrollY, [0, 520], [0, -64]);
+	const heroLine = useTransform(scrollY, [0, 520], [0.07, 1]);
 	const dragRef = useRef({ active: false, startX: 0, scrollLeft: 0, moved: false });
 	const visibleProjects = companyFilter ? projects.filter((project) => project.title === companyFilter) : projectsByViews;
 
 	useSectionMotion(pageRef, scrollY);
+
+	useEffect(() => () => {
+		if (winkTimer.current !== null) window.clearTimeout(winkTimer.current);
+	}, []);
+
+	function exploreWork(event: MouseEvent<HTMLAnchorElement>) {
+		if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+		event.preventDefault();
+		if (winkTimer.current !== null) return;
+
+		const destination = event.currentTarget.hash;
+		setWinking(true);
+		winkTimer.current = window.setTimeout(() => {
+			winkTimer.current = null;
+			setWinking(false);
+			if (window.location.hash === destination) {
+				portfolioRef.current?.scrollIntoView();
+			} else {
+				window.location.hash = destination;
+			}
+		}, 440);
+	}
 
 	useEffect(() => {
 		const portfolio = portfolioRef.current;
@@ -462,14 +590,14 @@ export default function Home() {
 		<main ref={pageRef} onKeyDown={handleMenuKeys}>
 			<a className="skip-link" href="#contenido">Saltar al contenido</a>
 			<header className="nav">
-				<a className="brand" href="#top" aria-label="Budare Studio, ir al inicio">
+				<a className="brand" href="#top" aria-label={`${siteConfig.brand}, ir al inicio`}>
 					<picture>
 						<source media="(max-width: 440px)" srcSet="/brand/icons/budare-b-dark.svg" width="476" height="476" />
 						<Image className="nav-logo" src="/brand/logos/budare-logotipo-dark.svg" alt="" width={800} height={290} loading="eager" />
 					</picture>
 				</a>
 				<nav className="nav-links" aria-label="Navegación principal">{navItems.map(([label, href], index) => <a key={`nav-${href}-${index}`} href={href}>{label}</a>)}</nav>
-				<a className="nav-cta" href={whatsapp("Hola, Budare Studio. Estoy interesado en conocer sus servicios.")} target="_blank" rel="noreferrer">Hablemos de tu marca <ArrowUpRight size={15} /></a>
+				<a className="nav-cta" href={whatsapp(`Hola, ${siteConfig.brand}. Estoy interesado en conocer sus servicios.`)} target="_blank" rel="noreferrer">Charlemos <ArrowUpRight size={15} /></a>
 				<button ref={menuToggle} type="button" className="menu-button" onClick={() => setMenuOpen(!menuOpen)} aria-expanded={menuOpen} aria-controls={menuOpen ? "mobile-navigation" : undefined} aria-label={menuOpen ? "Cerrar menú" : "Abrir menú"}>{menuOpen ? <X /> : <Menu />}</button>
 			</header>
 
@@ -492,42 +620,40 @@ export default function Home() {
 			</AnimatePresence>
 
 			<section className="hero" id="top">
-				<div className="hero-content" id="contenido" tabIndex={-1}>
+				<motion.div className="hero-texture" aria-hidden="true" style={{ y: heroDrift }} />
+				<div className="hero-scroll-line" aria-hidden="true">
+					<motion.span style={{ scaleX: heroLine }} />
+				</div>
+				<div className="hero-content" id="contenido" tabIndex={-1} data-scroll-reveal>
 					<p className="eyebrow light">DIGITAL &amp; CREATIVE STUDIO - CIUDAD AUTÓNOMA DE BUENOS AIRES</p>
-					<h1>Aquí se cocinan <em>grandes ideas.</em></h1>
-					<p className="hero-subtitle"><strong>{siteConfig.positioning}</strong> Combinamos estrategia, creatividad y producción audiovisual para transformar la esencia de tu negocio en contenido que conecta.</p>
+					<h1>Acá se cocinan <em>grandes ideas<TitleDot /></em></h1>
+					<p className="hero-subtitle">Combinamos estrategia, creatividad y producción audiovisual para acercar tu negocio a la comunidad en línea.</p>
 					<div className="hero-actions">
-						<a className="button button-accent" href={whatsapp("Hola, Budare Studio. Quiero potenciar mi marca con sus servicios.")} target="_blank" rel="noreferrer">Potenciemos tu marca <ArrowUpRight size={18} /></a>
-						<a className="text-link light-link" href="#trabajo">Explorá nuestro trabajo <ArrowDownRight size={17} /></a>
+						<a className="button button-accent" href={whatsapp(`Hola, ${siteConfig.brand}. Quiero potenciar mi marca con sus servicios.`)} target="_blank" rel="noreferrer">Charlemos <ArrowUpRight size={18} /></a>
+						<a className="text-link light-link" href="#trabajo" onClick={exploreWork}>Chusmeá nuestro laburo <ArrowDownRight size={17} /></a>
 					</div>
 				</div>
-				<PitaWelcome traveling={pitaChapter >= 0} />
+				<PitaWelcome winking={winking} />
 			</section>
 
-			<section className="manifesto section-pad" id="servicios">
-				<header className="services-heading" data-scroll-reveal>
-					<p className="eyebrow">01 / Servicios</p>
-					<h2>Los ingredientes de una gran estrategia.</h2>
-					<p>Unimos estrategia, creatividad y ejecución para construir una presencia digital coherente con tu negocio.</p>
-				</header>
+			<section className="manifesto section-pad" id="servicios" data-scene>
+				<div className="pita-section-heading">
+					<header className="services-heading">
+						<p className="eyebrow">01 / Servicios</p>
+						<h2 data-scene-title>Nos ocupamos de tus redes, <br />de principio a fin<TitleDot /></h2>
+					</header>
+					<PitaInSection section="servicios" label="Servicios" message="Acá vas a ver cómo unimos estrategia, contenido y producción para darle forma a tu marca." />
+				</div>
 				<div className="services-grid">
-					{serviceGroups.map((group) => (
-						<article key={group.number} className="service" data-scroll-reveal>
-							<div className="service-head">
-								<p className="service-subtitle">{group.subtitle}</p>
-								<span aria-hidden="true">{group.number}</span>
-								<h3>{group.title}</h3>
-							</div>
-							<ul role="list">{group.items.map((item) => <li key={item}>{item}</li>)}</ul>
-						</article>
-					))}
+					{serviceGroups.map((group, index) => <ServiceCard key={group.title[0]} group={group} index={index} />)}
 				</div>
 			</section>
 
-			<section className="portfolio section-pad" id="trabajo" ref={portfolioRef}>
-				<div className="portfolio-heading" data-scroll-reveal>
+			<section className="portfolio section-pad" id="trabajo" ref={portfolioRef} data-scene>
+				<div className="portfolio-heading">
 					<p className="eyebrow">02 / Selección</p>
-					<h2>Ideas que toman forma.</h2>
+					<h2 data-scene-title>Ideas que toman forma<TitleDot /></h2>
+					<PitaInSection section="seleccion" label="Selección" message="Estos son algunos de nuestros reels. Deslizá para explorar o elegí una marca." />
 					<div className="portfolio-filters" role="group" aria-label="Filtrar proyectos por empresa">
 						{[null, ...projectCompanies].map((company) => (
 							<button
@@ -535,7 +661,7 @@ export default function Home() {
 								type="button"
 								aria-pressed={companyFilter === company}
 								onClick={() => {
-									if (company === companyFilter) portfolioRailRef.current?.scrollTo({ left: 0, behavior: "instant" });
+									portfolioRailRef.current?.scrollTo({ left: 0, behavior: "instant" });
 									setCompanyFilter(company);
 									setActivePreview(null);
 								}}
@@ -551,9 +677,8 @@ export default function Home() {
 				</div>
 				<div className="portfolio-grid">
 					<div
-						key={companyFilter ?? "all"}
 						ref={portfolioRailRef}
-						className="portfolio-rail"
+						className="portfolio-rail" data-scroll-reveal data-scene-items
 						onClickCapture={(event) => {
 							if (event.detail !== 0 && dragRef.current.moved) {
 								event.preventDefault();
@@ -590,64 +715,68 @@ export default function Home() {
 						}}
 					>
 						{visibleProjects.map((project) => (
-							<ReelCard
-								key={project.reelUrl}
-								project={project}
-								preparePoster={preparePosters}
-								active={!openedReel && activePreview === project.reelUrl}
-								onPreviewChange={(active) => {
-									setActivePreview((current) => {
-										if (active) return project.reelUrl;
-										return current === project.reelUrl ? null : current;
-									});
-								}}
-								onOpen={() => {
-									setActivePreview(null);
-									setOpenedReel(project);
-								}}
-							/>
+							<div className="project-slot" key={project.reelUrl}>
+								<ReelCard
+									project={project}
+									preparePoster={preparePosters}
+									active={!openedReel && activePreview === project.reelUrl}
+									onPreviewChange={(active) => {
+										setActivePreview((current) => {
+											if (active) return project.reelUrl;
+											return current === project.reelUrl ? null : current;
+										});
+									}}
+									onOpen={() => {
+										setActivePreview(null);
+										setOpenedReel(project);
+									}}
+								/>
+							</div>
 						))}
 					</div>
 				</div>
 				{openedReel && <ReelDialog project={openedReel} onClose={() => setOpenedReel(null)} />}
 			</section>
 
-			<section className="process section-pad" id="proceso">
-				<div className="process-content">
-					<div className="process-heading" data-scroll-reveal>
+			<section className="process section-pad" id="proceso" data-scene>
+				<MethodJourney steps={steps} scrollY={scrollY}>
+					<div className="process-heading">
 						<p className="eyebrow">03 / Método</p>
-						<h2>Toda gran idea tiene su receta.</h2>
+						<h2>Toda gran idea tiene su receta<TitleDot /></h2>
 					</div>
-					<ol className="timeline" role="list" data-scroll-reveal>
-						{steps.map(([title, text], index) => (
-							<li key={title} data-scroll-reveal>
-								<span className="step-number" aria-hidden="true">{index + 1}</span>
-								<span className="step-dot" aria-hidden="true" />
-								<div>
-									<h3>{title}</h3>
-									<p>{text}</p>
-								</div>
-							</li>
-						))}
-					</ol>
-				</div>
+				</MethodJourney>
 			</section>
 
-			<section className="about section-pad" id="nosotros">
-				<div className="about-title" data-scroll-reveal>
-					<p className="eyebrow">04 / Nosotros</p>
-					<h2>Dos perspectivas. Una misma pasión por crear.</h2>
-					<p>Budare Studio nace de la unión de dos perspectivas complementarias: la estrategia, la creatividad y las ganas de construir algo diferente. Creemos en las marcas que tienen historias para contar y en la manera correcta de hacerlo.</p>
+			<section className="about section-pad" id="nosotros" data-scene>
+				<div className="pita-section-heading">
+					<div className="about-title">
+						<p className="eyebrow">04 / Manifiesto</p>
+						<h2 data-scene-title>En Budare creemos en el valor de las ideas y en el poder de las conexiones reales<TitleDot /></h2>
+					</div>
+					<PitaInSection section="nosotros" label="Manifiesto" message={`Acá podés leer en qué creemos y conocer a Alex y Agus, las dos personas detrás de ${displayBrand}.`} />
 				</div>
-				<div className="team-grid">
+				<div className="manifesto-editorial">
+					<div className="manifesto-image" data-scroll-reveal>
+						<Image src={manifestoPhoto} alt="Agus y Alex en una mesa de restaurante" fill sizes="(max-width: 930px) 94vw, 860px" />
+					</div>
+					<div className="manifesto-copy" data-scene-items>
+						{manifesto.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+					</div>
+				</div>
+				<p className="manifesto-closing">
+					<span>Menos contenido por inercia.</span>
+					<span>Más ideas con intención.</span>
+					<span>Más humanidad en lo que creamos.</span>
+				</p>
+				<div className="team-grid" data-scene-items data-horizontal-reveal>
 					<article className="team-card" data-scroll-reveal>
 						<div className="portrait">
 							<Image src="/images/team/alex.webp" alt="Alex" fill sizes="(max-width: 680px) 94vw, 46vw" />
 						</div>
 						<div>
 							<h3>Alex</h3>
-							<p className="team-role">Co-Founder | Business &amp; Creative Lead</p>
-							<p>Desarrollo comercial, relación con clientes, coordinación de proyectos, dirección creativa y producción audiovisual.</p>
+							<p className="team-role">Co-Founder | Business &amp; Client Relations Lead</p>
+							<p>Desarrollo comercial, vínculo con clientes, reuniones, coordinación de proyectos, presentación de propuestas y entregas. También participa como talento frente a cámara en las producciones del estudio.</p>
 						</div>
 					</article>
 					<article className="team-card" data-scroll-reveal>
@@ -656,21 +785,24 @@ export default function Home() {
 						</div>
 						<div>
 							<h3>Agus</h3>
-							<p className="team-role">Co-Founder | Social Media &amp; Content Manager</p>
-							<p>Estrategia de redes sociales, planificación editorial, desarrollo de contenido, diseño, comunidad y análisis.</p>
+							<p className="team-role">Co-Founder | Content &amp; Social Media Lead</p>
+							<p>Estrategia de redes sociales, planificación editorial, desarrollo de ideas y conceptos, producción audiovisual, grabación, edición, publicación, gestión de comunidad y análisis de métricas.</p>
 						</div>
 					</article>
 				</div>
 			</section>
 
-			<section className="plans section-pad" id="planes">
-				<div className="plans-heading" data-scroll-reveal>
-					<p className="eyebrow">05 / Planes</p>
-					<h2>Una estrategia para cada etapa de tu negocio.</h2>
+			<section className="plans section-pad" id="planes" data-scene>
+				<div className="pita-section-heading">
+					<div className="plans-heading">
+						<p className="eyebrow">05 / Planes</p>
+						<h2 data-scene-title>Una estrategia para cada etapa de tu negocio<TitleDot /></h2>
+					</div>
+					<PitaInSection section="planes" label="Planes" message="Acá podés comparar qué incluye cada plan y ver cuál va mejor con tu negocio." />
 				</div>
-				<div className="plans-grid">
+				<div className="plans-grid" data-scroll-reveal data-scene-items data-horizontal-reveal>
 					{plans.map((plan) => (
-						<article className="plan" key={plan.name} data-scroll-reveal>
+						<article className="plan" key={plan.name}>
 							<h3>{plan.name}</h3>
 							<p>{plan.description}</p>
 							<div className="plan-deliverables">
@@ -687,7 +819,7 @@ export default function Home() {
 							<a
 								className="plan-button"
 								href={whatsapp(
-									`Hola, Budare Studio. Quiero consultar por el plan ${plan.name}.`
+									`Hola, ${siteConfig.brand}. Quiero consultar por el plan ${plan.name}.`
 								)}
 								target="_blank"
 								rel="noreferrer"
@@ -698,20 +830,36 @@ export default function Home() {
 						</article>
 					))}
 				</div>
-				<p className="plans-note">Los servicios pueden personalizarse según las necesidades de cada negocio. La grabación presencial, la pauta publicitaria y los servicios adicionales se cotizan según el alcance acordado.</p>
+				<CustomPlan />
+				<p className="plans-note" data-scroll-reveal>Los servicios pueden personalizarse según las necesidades de cada negocio. La grabación presencial y los servicios adicionales se cotizan según el alcance acordado.</p>
 			</section>
 
-			<section className="faq section-pad" id="preguntas">
-				<div>
-					<div className="faq-heading" data-scroll-reveal>
-						<p className="eyebrow">Preguntas frecuentes</p>
-						<h2>Antes de empezar.</h2>
-					</div>
-					<PitaFaq />
+			<section className="work-guide section-pad" id="asi-trabajamos" aria-labelledby="work-guide-title" data-scene>
+				<header className="work-guide-heading">
+					<p className="eyebrow">06 / Guía de trabajo</p>
+					<h2 id="work-guide-title" data-scene-title>Así trabajamos<TitleDot /></h2>
+					<p className="work-guide-intro" data-scroll-reveal>Las buenas ideas necesitan organización para convertirse en grandes proyectos.</p>
+				</header>
+				<div className="work-guide-grid" data-scene-items data-horizontal-reveal>
+					{workingGuide.map((entry, index) => (
+						<WorkGuideCard key={entry.title} {...entry} index={index} active={openedGuide === index} onOpen={() => setOpenedGuide(index)} />
+					))}
 				</div>
-				<div className="faq-list">
+				<p className="work-guide-closing" data-scroll-reveal>Y ahora sí, ¡a crear!</p>
+				{openedGuide !== null && <WorkGuideDialog index={openedGuide} onClose={() => setOpenedGuide(null)} />}
+			</section>
+
+			<section className="faq section-pad" id="preguntas" data-scene>
+				<div className="faq-intro">
+					<div className="faq-heading">
+						<p className="eyebrow">Preguntas frecuentes</p>
+						<h2 data-scene-title>Antes de empezar<TitleDot /></h2>
+					</div>
+					<PitaInSection section="preguntas" label="Preguntas frecuentes" message="Tocá una pregunta para abrir la respuesta. Me quedo acá por si te sirve volver." />
+				</div>
+				<div className="faq-list accordion-list" data-scroll-reveal data-scene-items>
 					{faqs.map(([question, answer]) => (
-						<details className="faq-item" name="budare-faq" key={question} data-scroll-reveal>
+						<details className="faq-item accordion-item" name="budare-faq" key={question}>
 							<summary>
 								<span>{question}</span>
 								<ChevronDown size={17} aria-hidden="true" />
@@ -722,37 +870,35 @@ export default function Home() {
 				</div>
 			</section>
 
-			<section className="final-cta" id="contacto">
+			<section className="final-cta" id="contacto" data-scene>
 				<ContactBackground />
-				<div data-scroll-reveal>
-					<p className="eyebrow light">Contacto</p>
-					<h2>Tu próximo proyecto empieza acá.</h2>
-					<p>Contanos sobre tu negocio y descubramos cómo podemos potenciarlo juntos.</p>
-					<a className="button button-accent" href={whatsapp("Hola, Budare Studio. Quiero conversar sobre un proyecto para mi negocio.")} target="_blank" rel="noreferrer">
+				<div>
+					<p className="eyebrow light" data-scroll-reveal>Contacto</p>
+					<h2 data-scene-title>Tu próximo proyecto empieza acá<TitleDot /></h2>
+					<p data-scroll-reveal>Contanos sobre tu negocio y descubramos cómo podemos potenciarlo juntos.</p>
+					<a className="button button-accent" data-scroll-reveal href={whatsapp(`Hola, ${siteConfig.brand}. Quiero conversar sobre un proyecto para mi negocio.`)} target="_blank" rel="noreferrer">
 						Hablemos por WhatsApp <ArrowUpRight size={18} />
 					</a>
 				</div>
 			</section>
 
-			<PitaCompanion chapter={pitaChapter} progress={scrollYProgress} hidden={menuOpen || Boolean(openedReel)} />
-
-			<footer>
+			<footer data-scroll-reveal>
 				<div className="footer-main">
-					<a className="footer-brand" href="#top" aria-label="Budare Studio, volver al inicio">
-						<Image src="/brand/logos/budare-logotipo-light.svg" alt="" width={800} height={290} />
+					<a className="footer-brand" href="#top" aria-label={`${siteConfig.brand}, volver al inicio`}>
+						<Image src="/brand/logos/budare-logotipo-dark.svg" alt="" width={800} height={290} />
 					</a>
 					<div className="footer-contact">
 						<p>{siteConfig.location}</p>
 						<div className="footer-contact-links">
 							<a href={siteConfig.instagramUrl} target="_blank" rel="noreferrer">Instagram <ArrowUpRight size={13} aria-hidden="true" /></a>
-							<a href={whatsapp("Hola, Budare Studio. Quiero conversar sobre un proyecto.")} target="_blank" rel="noreferrer">WhatsApp <ArrowUpRight size={13} aria-hidden="true" /></a>
+							<a href={whatsapp(`Hola, ${siteConfig.brand}. Quiero conversar sobre un proyecto.`)} target="_blank" rel="noreferrer">WhatsApp <ArrowUpRight size={13} aria-hidden="true" /></a>
 							<a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>
 						</div>
 					</div>
 				</div>
 				<div className="footer-bottom">
 					<div className="footer-attribution">
-						<small>© 2026 Budare Studio</small>
+						<small>© 2026 <span className="brand-name">{siteConfig.brand}</span></small>
 						<DeveloperCredit />
 					</div>
 					<nav className="footer-nav" aria-label="Navegación del pie de página">

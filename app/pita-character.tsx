@@ -1,37 +1,53 @@
 "use client";
 
-import Image from "next/image";
-import { useEffect, useRef } from "react";
-import artwork from "../docs/Budare_Logo_Kit_V5/PITA_Cartoon_Toon_web.png";
+import Image, { type StaticImageData } from "next/image";
+import heroPita from "../public/images/pita/saludo-transparente-v2.webp";
+import manifestoPita from "../public/images/pita/manifiesto-v2.webp";
+import walkingPita from "../public/images/pita/metodo.webp";
+import discoverPita from "../public/images/pita/metodo-descubrimos.webp";
+import evolvePita from "../public/images/pita/metodo-evolucionamos.webp";
+import publishPita from "../public/images/pita/metodo-publicamos.webp";
+import plansPita from "../public/images/pita/planes-v2.webp";
+import faqPita from "../public/images/pita/preguntas-v2.webp";
+import selectionPita from "../public/images/pita/seleccion-rodaje-v3.png";
+import servicesPita from "../public/images/pita/servicios-sentado-v3.png";
 
-export function PitaCharacter({
-	alt = "PITA, una arepa reina pepiada con delantal de Budare, guiña un ojo y hace el gesto de paz.",
-	sizes = "(max-width: 560px) 112px, 276px",
-}: { alt?: string; sizes?: string }) {
-	const character = useRef<HTMLDivElement>(null);
+export type PitaSection = "servicios" | "seleccion" | "nosotros" | "planes" | "preguntas";
+type MethodPose = "descubrimos" | "planificamos" | "producimos" | "publicamos" | "evolucionamos";
+export type PitaPose = "saludo" | "caminata" | PitaSection | MethodPose;
 
-	useEffect(() => {
-		const element = character.current;
-		if (!element || !("IntersectionObserver" in window)) return;
-		const observer = new IntersectionObserver(([entry]) => {
-			element.toggleAttribute("data-in-view", entry.intersectionRatio >= 0.15);
-		}, { threshold: 0.15 });
-		observer.observe(element);
-		return () => observer.disconnect();
-	}, []);
+const artworkByPose: Record<PitaPose, StaticImageData> = {
+	saludo: heroPita,
+	caminata: walkingPita,
+	servicios: servicesPita,
+	seleccion: selectionPita,
+	nosotros: manifestoPita,
+	planes: plansPita,
+	preguntas: faqPita,
+	descubrimos: discoverPita,
+	planificamos: servicesPita,
+	producimos: selectionPita,
+	publicamos: publishPita,
+	evolucionamos: evolvePita,
+};
+
+export function PitaCharacter({ pose, onWaveReady }: { pose: PitaPose; onWaveReady?: () => void }) {
+	const waving = pose === "saludo";
+	const artwork = artworkByPose[pose];
+	const sizeHint = waving ? "(max-width: 680px) 150px, (max-width: 1099px) 206px, 276px"
+		: pose === "preguntas" ? "(max-width: 680px) 150px, 225px" : "120px";
 
 	return (
-		<div className="pita-character" ref={character}>
-			<div className="pita-artwork">
-				<Image
-					src={artwork}
-					alt={alt}
-					width={artwork.width}
-					height={artwork.height}
-					sizes={sizes}
-				/>
-			</div>
-			<span className="pita-shadow" aria-hidden="true" />
-		</div>
+		<span className="pita-character" data-pose={pose} aria-hidden="true">
+			<Image
+				className="pita-frame"
+				src={artwork}
+				alt=""
+				sizes={sizeHint}
+				loading={waving ? "eager" : "lazy"}
+				unoptimized={waving}
+				onLoad={waving ? onWaveReady : undefined}
+			/>
+		</span>
 	);
 }

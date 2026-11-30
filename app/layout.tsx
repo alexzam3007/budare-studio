@@ -3,19 +3,18 @@ import "./globals.css";
 import { siteConfig } from "./site-config";
 import { siteUrl } from "./site-url";
 
-const title = "Budare Studio | Estudio creativo en Buenos Aires";
+const title = `${siteConfig.brand} | Estudio creativo en la Ciudad Autónoma de Buenos Aires`;
 const socialTitle = `${siteConfig.brand} | ${siteConfig.positioning}`;
 
 const organization = {
   "@context": "https://schema.org",
   "@type": "Organization",
   name: siteConfig.brand,
-  alternateName: "budare. STUDIO",
   slogan: siteConfig.tagline,
   description: siteConfig.description,
   email: siteConfig.email,
   telephone: siteConfig.telephone,
-  areaServed: { "@type": "City", name: "Buenos Aires", containedInPlace: { "@type": "Country", name: "Argentina" } },
+  areaServed: { "@type": "City", name: "Ciudad Autónoma de Buenos Aires", containedInPlace: { "@type": "Country", name: "Argentina" } },
   sameAs: [siteConfig.instagramUrl],
   ...(siteUrl && { url: siteUrl, logo: `${siteUrl}/brand/social/avatar.png` }),
 };
