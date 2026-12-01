@@ -8,7 +8,8 @@ import manifestoPhoto from "../img/fondo contacto.png";
 import mobileContactBackground from "../img/vertical principal.jpg";
 import { DeveloperCredit } from "./developer-credit";
 import { MethodJourney } from "./method-journey";
-import { PlanPita } from "./pita-character";
+import { MobileCardRail } from "./mobile-card-rail";
+import { PitaCharacter, PlanPita } from "./pita-character";
 import { PlanTip } from "./plan-tip";
 import { PitaInSection, PitaWelcome } from "./pita-guide";
 import { useSectionMotion } from "./scroll-effects";
@@ -437,6 +438,42 @@ function ServiceCard({ group, index }: { group: (typeof serviceGroups)[number]; 
 	);
 }
 
+function PlanCard({ plan, index, href }: { plan: (typeof plans)[number]; index: number; href: string }) {
+	return (
+		<article className="plan pack">
+			<div className="pack-header">
+				<span className="pack-index">{String(index + 1).padStart(2, "0")} · Pack</span>
+				<div className="pack-labels">
+					<span className="pack-tag">{plan.tag}</span>
+					<PlanTip name={plan.name}>{plan.tip}</PlanTip>
+				</div>
+			</div>
+			<div className="plan-heading">
+				<div>
+					<h3 className="pack-name">{plan.name}</h3>
+					<p>{plan.monthly}</p>
+				</div>
+				<PlanPita tone={plan.tone} />
+			</div>
+			<ul className="pack-formats" role="list">
+				{plan.formats.map((format) => <li key={format}>{format}</li>)}
+			</ul>
+			<ul className="plan-features" role="list">
+				{plan.items.map((item) => <li key={item}>{item}</li>)}
+			</ul>
+			<a
+				className="plan-button"
+				href={href}
+				target="_blank"
+				rel="noreferrer"
+			>
+				Consultar este plan{" "}
+				<ArrowUpRight size={17} />
+			</a>
+		</article>
+	);
+}
+
 function WorkGuideCard({ title, paragraphs, index, active, onOpen }: (typeof workingGuide)[number] & {
 	index: number;
 	active: boolean;
@@ -528,6 +565,8 @@ export default function Home() {
 
 	const whatsapp = (message: string) => `${siteConfig.whatsappUrl}?text=${encodeURIComponent(message)}`;
 
+	const planLink = (name: string) => whatsapp(`Hola, ${siteConfig.brand}. Quiero consultar por el plan ${name}.`);
+
 	const portfolioRailRef = useRef<HTMLDivElement>(null);
 	const portfolioRef = useRef<HTMLElement>(null);
 	const pageRef = useRef<HTMLElement>(null);
@@ -594,7 +633,7 @@ export default function Home() {
 
 		if (event.key !== "Tab") return;
 		const toggle = menuToggle.current;
-		const lastLink = mobileMenu.current?.querySelector<HTMLAnchorElement>("a:last-child");
+		const lastLink = mobileMenu.current?.querySelector<HTMLAnchorElement>("a:last-of-type");
 		const current = document.activeElement;
 		if (event.shiftKey && current === toggle && lastLink) {
 			event.preventDefault();
@@ -632,9 +671,14 @@ export default function Home() {
 						animate={{ opacity: 1, y: 0 }}
 						exit={{ opacity: 0, y: -20 }}
 					>
-						{navItems.map(([label, href], index) => (
-							<a key={`mobile-nav-${href}-${index}`} href={href} onClick={() => setMenuOpen(false)}>{label}</a>
-						))}
+						<div className="mobile-menu-links">
+							{navItems.map(([label, href], index) => (
+								<a key={`mobile-nav-${href}-${index}`} href={href} onClick={() => setMenuOpen(false)}>{label}</a>
+							))}
+						</div>
+						<div className="mobile-menu-pita" aria-hidden="true">
+							<PitaCharacter pose="saludo" />
+						</div>
 					</motion.nav>
 				)}
 			</AnimatePresence>
@@ -664,9 +708,9 @@ export default function Home() {
 					</header>
 					<PitaInSection section="servicios" label="Servicios" message="Acá vas a ver cómo unimos estrategia, contenido y producción para darle forma a tu marca." />
 				</div>
-				<div className="services-grid">
+				<MobileCardRail label="Servicios" className="services-grid">
 					{serviceGroups.map((group, index) => <ServiceCard key={group.title[0]} group={group} index={index} />)}
-				</div>
+				</MobileCardRail>
 			</section>
 
 			<section className="portfolio section-pad" id="trabajo" ref={portfolioRef} data-scene>
@@ -822,44 +866,17 @@ export default function Home() {
 					<p className="eyebrow">05 / Planes</p>
 					<h2 data-scene-title>Una estrategia para cada etapa de tu negocio<TitleDot /></h2>
 				</header>
-				<div className="plans-grid" data-scroll-reveal data-scene-items data-horizontal-reveal>
+				<div className="plans-grid plans-grid--desktop" data-scroll-reveal data-scene-items data-horizontal-reveal>
 					{plans.map((plan, index) => (
-						<article className="plan pack" key={plan.name}>
-							<div className="pack-header">
-								<span className="pack-index">{String(index + 1).padStart(2, "0")} · Pack</span>
-								<div className="pack-labels">
-									<span className="pack-tag">{plan.tag}</span>
-									<PlanTip name={plan.name}>{plan.tip}</PlanTip>
-								</div>
-							</div>
-							<div className="plan-heading">
-								<div>
-									<h3 className="pack-name">{plan.name}</h3>
-									<p>{plan.monthly}</p>
-								</div>
-								<PlanPita tone={plan.tone} />
-							</div>
-							<ul className="pack-formats" role="list">
-								{plan.formats.map((format) => <li key={format}>{format}</li>)}
-							</ul>
-							<ul className="plan-features" role="list">
-								{plan.items.map((item) => (
-									<li key={item}>{item}</li>
-									))}
-							</ul>
-							<a
-								className="plan-button"
-								href={whatsapp(
-									`Hola, ${siteConfig.brand}. Quiero consultar por el plan ${plan.name}.`
-								)}
-								target="_blank"
-								rel="noreferrer"
-							>
-								Consultar este plan{" "}
-								<ArrowUpRight size={17} />
-							</a>
-						</article>
+						<PlanCard key={plan.name} plan={plan} index={index} href={planLink(plan.name)} />
 					))}
+				</div>
+				<div className="plans-mobile">
+					<MobileCardRail label="Planes" className="plans-grid">
+						{plans.map((plan, index) => (
+							<PlanCard key={plan.name} plan={plan} index={index} href={planLink(plan.name)} />
+						))}
+					</MobileCardRail>
 				</div>
 				{showCustomPlan && <CustomPlan />}
 			</section>
@@ -873,11 +890,11 @@ export default function Home() {
 					</header>
 					<PitaInSection section="asi-trabajamos" label="Así trabajamos" message="Tocá una tarjeta para ver cómo trabajamos, desde la primera charla hasta la publicación." />
 				</div>
-				<div className="work-guide-grid" data-scene-items data-horizontal-reveal>
+				<MobileCardRail label="Así trabajamos" className="work-guide-grid" animate>
 					{workingGuide.map((entry, index) => (
 						<WorkGuideCard key={entry.title} {...entry} index={index} active={openedGuide === index} onOpen={() => setOpenedGuide(index)} />
 					))}
-				</div>
+				</MobileCardRail>
 				<p className="work-guide-closing" data-scroll-reveal>Y ahora sí, ¡a crear!</p>
 				{openedGuide !== null && <WorkGuideDialog index={openedGuide} onClose={() => setOpenedGuide(null)} />}
 			</section>
@@ -935,13 +952,13 @@ export default function Home() {
 					</div>
 				</div>
 				<div className="footer-bottom">
+					<nav className="footer-nav" aria-label="Navegación del pie de página">
+						{navItems.map(([label, href]) => <a key={href} href={href}>{label}</a>)}
+					</nav>
 					<div className="footer-attribution">
 						<small>© 2026 <span className="brand-name">{siteConfig.brand}</span></small>
 						<DeveloperCredit />
 					</div>
-					<nav className="footer-nav" aria-label="Navegación del pie de página">
-						{navItems.map(([label, href]) => <a key={href} href={href}>{label}</a>)}
-					</nav>
 				</div>
 			</footer>
 		</main>

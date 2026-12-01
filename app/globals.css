@@ -497,6 +497,7 @@ img { display: block; width: 100%; }
 .plans-heading, .services-heading { margin-bottom: clamp(18px, 2.6vw, 32px); }
 .plans-heading .eyebrow, .faq-heading .eyebrow, .services-heading .eyebrow { margin-bottom: 10px; }
 .plans-heading h2, .faq-heading h2, .services-heading h2, .work-guide-heading h2 { margin: 0; font-family: var(--font-heading); font-size: clamp(31px, 4vw, 56px); line-height: 1.05; letter-spacing: -.055em; }
+.mobile-rail-controls, .plans-mobile { display: none; }
 .plans-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 1.4vw, 22px); }
 .plan { display: flex; flex-direction: column; padding: clamp(16px, 2.1vw, 28px); border: 1px solid rgba(255,255,255,.22); border-radius: 12px; background: var(--carbon); }
 .plan-heading { display: flex; justify-content: space-between; align-items: center; gap: clamp(8px, 1.2vw, 16px); }
@@ -646,7 +647,6 @@ img { display: block; width: 100%; }
 @media (max-width: 560px) {
   .portfolio-story:has(.pita-help[open]) { flex-wrap: wrap; row-gap: 10px; }
   .portfolio-story:has(.pita-help[open]) .portfolio-copy { flex-basis: 100%; }
-  .work-guide-grid { grid-template-columns: minmax(0, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) {
   .work-guide-card .work-guide-flip, .work-guide-card[data-flipped="true"] .work-guide-flip, .work-guide-back { transform: none; }
@@ -683,7 +683,7 @@ footer { background: var(--cream); padding: clamp(28px, 3.2vw, 44px) 3.5vw clamp
 .footer-contact-links a { display: inline-flex; align-items: center; gap: 4px; }
 .footer-contact-links a:hover, .footer-nav a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .footer-bottom { margin-top: 17px; padding-top: 14px; border-top: 1px solid rgba(23,23,23,.2); }
-.footer-attribution { display: grid; gap: 7px; }
+.footer-attribution { order: -1; display: grid; gap: 7px; }
 .footer-bottom .footer-nav { align-self: flex-start; }
 .footer-bottom small { color: #5f5f5f; font-size: 11px; }
 
@@ -699,8 +699,37 @@ a.developer-credit-brand:focus-visible { outline: 2px solid currentColor; outlin
   .nav-logo { width: 150px; }
   .nav-links { display: none; }
   .menu-button { display: grid; width: 44px; height: 44px; place-items: center; }
-  .mobile-menu { display: flex; position: fixed; z-index: 19; inset: 0; overflow-y: auto; background: var(--carbon); color: white; flex-direction: column; justify-content: safe center; padding: 80px 24px 40px; }
-  .mobile-menu a { font-family: "Space Grotesk"; font-size: 48px; line-height: 1.25; border-bottom: 1px solid rgba(255,255,255,.12); }
+  .mobile-menu {
+    display: grid;
+    position: fixed;
+    z-index: 19;
+    inset: var(--nav-height) 0 0;
+    overflow-y: auto;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    row-gap: 18px;
+    padding: 12px 24px 24px;
+    color: var(--cream);
+    background: radial-gradient(ellipse at center 80%, #50362b 0%, var(--carbon) 52%);
+  }
+  .mobile-menu a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding-block: 7px;
+    font-family: var(--font-heading);
+    font-size: clamp(19px, 5vw, 24px);
+    line-height: 1.2;
+    border-bottom: 1px solid rgba(255,255,255,.16);
+  }
+  .mobile-menu-pita {
+    place-self: center;
+    width: clamp(88px, 30vw, 136px);
+    pointer-events: none;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .mobile-menu-pita .pita-character { animation: pita-wink-cue .55s ease-in-out .18s 2; }
+  }
   .hero { --hero-inset: 20px; min-height: auto; padding-block: 104px 42px; gap: 30px; }
   .hero h1 { font-size: clamp(42px, 7vw, 64px); }
   .final-cta-background { object-position: center; }
@@ -738,16 +767,100 @@ a.developer-credit-brand:focus-visible { outline: 2px solid currentColor; outlin
   .portfolio-story { gap: clamp(24px, 7vw, 42px); }
   .final-cta > div { padding: 44px 20px; }
   .faq { grid-template-columns: minmax(0, 1fr); }
-  .plans-grid { grid-template-columns: 1fr; }
+  :is(#servicios, #nosotros, #asi-trabajamos) .pita-section-heading {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    column-gap: 12px;
+  }
+  :is(#servicios, #nosotros, #asi-trabajamos) .pita-section-heading .pita-section-character {
+    width: clamp(62px, 20vw, 84px);
+    margin-top: 12px;
+  }
+  :is(#servicios, #nosotros, #asi-trabajamos) .pita-section-heading h2 {
+    font-size: clamp(26px, 7.25vw, 42px);
+    text-wrap: balance;
+  }
+  :is(#servicios, #nosotros, #asi-trabajamos) .pita-help .pita-section-dialogue {
+    inset: calc(100% + 8px) 0 auto auto;
+  }
+  :is(#servicios, #nosotros, #asi-trabajamos) .pita-section-dialogue::before {
+    top: -7px;
+    right: 22px;
+    transform: rotate(45deg);
+  }
+  .mobile-rail-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+  .mobile-rail-controls button {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    cursor: pointer;
+  }
+  .mobile-rail-controls button[aria-disabled="true"] {
+    opacity: .42;
+    cursor: default;
+  }
+  .mobile-rail {
+    position: relative;
+    scrollbar-width: thin;
+    grid-template-columns: none;
+    grid-auto-columns: 88%;
+    grid-auto-flow: column;
+    gap: 12px;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scroll-snap-type: x mandatory;
+    padding-block: 3px 10px;
+  }
+  .mobile-rail > * {
+    scroll-snap-align: start;
+    opacity: 1;
+    clip-path: none;
+    translate: none;
+    transform: none;
+  }
+  .mobile-rail :focus-visible { outline-offset: -3px; }
+  .services-grid > .service {
+    padding: 14px;
+    border: 1px solid rgba(23,23,23,.22);
+    border-radius: 12px;
+  }
+  .service-head { min-height: 0; }
+  .service li { font-size: 13px; }
+  .work-guide-grid { margin-top: 0; }
+  .plans-grid--desktop { display: none; }
+  .plans-mobile { display: block; }
+  .plans-mobile .plans-grid { grid-auto-columns: 92%; }
   .team-grid { grid-template-columns: 1fr; }
   footer { padding: 26px 20px 24px; }
-  .footer-main, .footer-bottom { row-gap: 7px; }
-  .footer-brand img { width: 112px; }
-  .footer-contact { text-align: left; }
-  .footer-contact p { margin-bottom: 5px; }
-  .footer-contact-links, .footer-nav { gap: 4px 12px; }
-  .footer-contact-links { justify-content: flex-start; }
-  .footer-bottom { margin-top: 13px; padding-top: 12px; }
+  .footer-main, .footer-bottom {
+    flex-direction: column;
+    align-items: center;
+    row-gap: 12px;
+    text-align: center;
+  }
+  .footer-brand img { width: 122px; }
+  .footer-contact { text-align: center; }
+  .footer-contact-links, .footer-nav { justify-content: center; gap: 8px 14px; }
+  .footer-contact-links a[href^="mailto:"] { flex-basis: 100%; justify-content: center; }
+  .footer-bottom { margin-top: 18px; padding-top: 16px; }
+  .footer-bottom .footer-nav { align-self: center; }
+  .footer-attribution { order: 0; }
+  .developer-credit { justify-content: center; }
+  .developer-credit-brand {
+    isolation: auto;
+    background: transparent;
+    mix-blend-mode: multiply;
+  }
+  .developer-credit-logo { filter: invert(1) contrast(1.35); mix-blend-mode: normal; }
   .method-journey { --method-art-size: clamp(38px, 12vw, 65px); --method-gap: 6px; }
   .step-copy h3 { margin-bottom: 2px; }
   .step-copy p { max-width: none; }
@@ -759,9 +872,6 @@ a.developer-credit-brand:focus-visible { outline: 2px solid currentColor; outlin
 }
 
 @media (max-width: 560px) {
-  .services-grid { grid-template-columns: 1fr; }
-  .service-head { min-height: 0; }
-  .service ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 12px; }
   .project-slot { flex-basis: 82vw; height: clamp(250px, 51svh, 360px); }
 }
 
