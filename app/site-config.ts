@@ -2,6 +2,7 @@ const whatsappNumber = "+54 9 11 2400-2957";
 
 export const siteConfig = {
   brand: "Budare STUDIO",
+  editorialName: "budare.",
   visualId: "b.",
   descriptor: "Digital & Creative STUDIO",
   tagline: "Aquí se cocinan grandes ideas.",
@@ -13,5 +14,3 @@ export const siteConfig = {
   email: "budarestudio21@gmail.com",
   location: "CIUDAD AUTÓNOMA DE BUENOS AIRES",
 };
-
-export const displayBrand = siteConfig.brand.replace(" ", "\u00a0");

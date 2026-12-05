@@ -1,0 +1,18 @@
+@font-face {
+  font-family: Inter;
+  src: url("/brand/fonts/inter-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+}
+
+:root {
+  --brand-primary: #000000;
+  --brand-secondary: #FFFFFF;
+  --brand-accent: #F3FF53;
+  --brand-salmon: #FC7E6C;
+  --brand-hazelnut: #E5BE9D;
+  --brand-sweet-lime: #B7BE3A;
+  --font-body: Inter, sans-serif;
+  --font-heading: var(--font-body);
+}

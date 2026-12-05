@@ -6,17 +6,27 @@ import { PitaCharacter, type PitaPose, type PitaSection } from "./pita-character
 import { siteConfig } from "./site-config";
 
 const greeting = "¡Hola, soy Pita!";
-const welcome = "Te doy la bienvenida a ";
-const question = ". ¿Necesitás ayuda?";
+const welcome = `Te doy la bienvenida a ${siteConfig.editorialName}`;
+const question = "¿Necesitás ayuda?";
 const prompt = "Hacé clic o tocá mi imagen en la sección que quieras explorar.";
-const welcomeStart = greeting.length + 35;
-const questionOffset = welcome.length + siteConfig.brand.length;
-const welcomeDuration = questionOffset + question.length + 49;
-const promptStart = welcomeStart + welcomeDuration;
+const dialogues = [
+	{ text: greeting, pause: 35, className: "pita-caption-greeting" },
+	{ text: welcome, pause: 49 },
+	{ text: question, pause: 44 },
+	{ text: prompt, pause: 0, className: "pita-caption-prompt" },
+];
+const dialogueScreens = dialogues.map(({ text, pause, className }, index) => ({
+	text,
+	className,
+	timing: {
+		"--message-start": dialogues.slice(0, index).reduce((start, previous) => start + previous.text.length + previous.pause, 0),
+		"--message-length": text.length + pause,
+	} as CSSProperties,
+}));
 
-function TypedText({ text, offset = 0 }: { text: string; offset?: number }) {
+function TypedText({ text }: { text: string }) {
 	return Array.from(text, (letter, index) => (
-		<span key={index} className="pita-typed-letter" style={{ "--letter-index": offset + index } as CSSProperties}>
+		<span key={index} className="pita-typed-letter" style={{ "--letter-index": index } as CSSProperties}>
 			{letter}
 		</span>
 	));
@@ -45,22 +55,13 @@ export function PitaWelcome({ winking }: { winking: boolean }) {
 			</div>
 			<div className="pita-caption pita-dialogue">
 				<h2 id="pita-title" className="sr-only">{greeting}</h2>
-				<p className="sr-only">{welcome}{siteConfig.brand}{question} {prompt}</p>
+				<p className="sr-only">{welcome} {question} {prompt}</p>
 				<div className="pita-caption-screens" aria-hidden="true">
-					<p className="pita-caption-message pita-caption-greeting"
-						style={{ "--message-length": welcomeStart } as CSSProperties}>
-						<TypedText text={greeting} />
-					</p>
-					<p className="pita-caption-message"
-						style={{ "--message-start": welcomeStart, "--message-length": welcomeDuration } as CSSProperties}>
-						<TypedText text={welcome} />
-						<span className="brand-name"><TypedText text={siteConfig.brand} offset={welcome.length} /></span>
-						<TypedText text={question} offset={questionOffset} />
-					</p>
-					<p className="pita-caption-message pita-caption-prompt"
-						style={{ "--message-start": promptStart } as CSSProperties}>
-						<TypedText text={prompt} />
-					</p>
+					{dialogueScreens.map(({ text, className, timing }) => (
+						<p key={text} className={`pita-caption-message ${className ?? ""}`} style={timing}>
+							<TypedText text={text} />
+						</p>
+					))}
 				</div>
 			</div>
 		</aside>

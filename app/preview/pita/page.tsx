@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import reference from "../../../docs/PITA_Engine_V1/referencia.png";
+import reference from "../../../public/images/pita/brand/saludo.webp";
 import { PitaEngine } from "../../pita-engine";
 import { PitaReview } from "./pita-review";
 import "./pita-engine.css";
@@ -20,9 +20,9 @@ export default function PitaPreview() {
 				<p>Prototipo vectorial V6 para aprobación visual.</p>
 				<div className="pita-review-grid">
 					<section className="pita-review-panel" aria-labelledby="reference-title">
-						<h2 id="reference-title">Cartoon Toon 10</h2>
+						<h2 id="reference-title">Pita · ilustración del manual</h2>
 						<div className="pita-review-stage">
-							<Image src={reference} alt="PITA, la arepa reina pepiada, guiña un ojo y hace el gesto de paz." />
+							<Image src={reference} alt="PITA, la arepa reina pepiada, sonríe y saluda con anteojos de sol." />
 						</div>
 						<p>Ilustración oficial</p>
 					</section>

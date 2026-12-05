@@ -1,8 +1,8 @@
 .pita-engine { display: block; width: 100%; max-width: 360px; }
 .pita-engine svg { display: block; width: 100%; height: auto; }
-.pita-engine .engine-cream { fill: var(--brand-secondary); }
+.pita-engine .engine-cream { fill: #F9EEE4; }
 .pita-engine .engine-salmon { fill: var(--brand-salmon); }
-.pita-engine .engine-dough { fill: #f4c779; }
+.pita-engine .engine-dough { fill: #FCDEA8; }
 .pita-engine .engine-rig { transform-origin: 50% 82%; }
 .pita-engine :is(.engine-arm, .engine-leg, .engine-knee, .engine-shoe) { transform-origin: 0 0; }
 .pita-engine .engine-blink { transform-box: fill-box; transform-origin: center; }
@@ -84,7 +84,7 @@
 .pita-review { min-height: 100svh; padding: clamp(24px, 5vw, 72px) 6vw; background: var(--brand-primary); color: var(--brand-secondary); }
 .pita-review-inner { max-width: 1040px; margin-inline: auto; }
 .pita-review-back { --focus: var(--brand-accent); display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: .24em; }
-.pita-review h1 { margin: 16px 0 0; font-family: var(--font-heading); font-size: clamp(42px, 8vw, 88px); font-weight: 500; letter-spacing: -.055em; line-height: 1; }
+.pita-review h1 { margin: 16px 0 0; font-family: var(--font-heading); font-size: clamp(42px, 8vw, 88px); font-weight: 700; letter-spacing: -.055em; line-height: 1.05; }
 .pita-review h1 + p { margin: 14px 0 26px; }
 .pita-review-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .pita-review-panel, .pita-review-small { padding: clamp(14px, 2.5vw, 25px); border-radius: 16px; background: var(--brand-secondary); color: var(--brand-primary); }

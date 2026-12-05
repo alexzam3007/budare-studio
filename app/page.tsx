@@ -13,7 +13,7 @@ import { PitaCharacter, PlanPita } from "./pita-character";
 import { PlanTip } from "./plan-tip";
 import { PitaInSection, PitaWelcome } from "./pita-guide";
 import { useSectionMotion } from "./scroll-effects";
-import { displayBrand, siteConfig } from "./site-config";
+import { siteConfig } from "./site-config";
 import { serviceGroups } from "./services";
 import { CustomPlan } from "./custom-plan";
 
@@ -82,6 +82,13 @@ const projects = [
 		reelUrl: "https://www.instagram.com/reel/DUqVR-Hkae_/",
 		views: 1724,
 		previewSrc: "/videos/green-eat-3-preview.mp4",
+	},
+	{
+		title: "Green Eat",
+		image: "/images/portfolio/green-eat-4.jpg",
+		reelUrl: "https://www.instagram.com/reel/Dgdf_ngibUO/",
+		views: 887,
+		previewSrc: "/videos/green-eat-4-preview.mp4",
 	},
 	{
 		title: "Tea Connection",
@@ -279,7 +286,6 @@ const steps = [
 ] as const;
 
 const manifesto = [
-	"Nuestra forma de trabajar parte de la inteligencia artesanal: darle tiempo a las ideas, cuidar los detalles y encontrar aquello que hace que cada marca tenga algo propio para contar.",
 	"No perseguimos la viralidad por la viralidad misma. Creemos que una marca no se construye a partir de un contenido que explota un día, sino de una presencia constante, una comunidad activa y una comunicación que genera confianza.",
 	"Porque las redes sociales no son solamente una vidriera: son una oportunidad para construir relaciones, mostrar lo que una marca tiene para ofrecer y acompañar su crecimiento a lo largo del tiempo.",
 ];
@@ -449,11 +455,11 @@ function PlanCard({ plan, index, href }: { plan: (typeof plans)[number]; index: 
 				</div>
 			</div>
 			<div className="plan-heading">
+				<PlanPita tone={plan.tone} />
 				<div>
 					<h3 className="pack-name">{plan.name}</h3>
 					<p>{plan.monthly}</p>
 				</div>
-				<PlanPita tone={plan.tone} />
 			</div>
 			<ul className="pack-formats" role="list">
 				{plan.formats.map((format) => <li key={format}>{format}</li>)}
@@ -677,7 +683,7 @@ export default function Home() {
 							))}
 						</div>
 						<div className="mobile-menu-pita" aria-hidden="true">
-							<PitaCharacter pose="saludo" />
+							<PitaCharacter pose="menu" />
 						</div>
 					</motion.nav>
 				)}
@@ -821,14 +827,15 @@ export default function Home() {
 						<p className="eyebrow">04 / Manifiesto</p>
 						<h2 data-scene-title>El valor de las buenas ideas<TitleDot /></h2>
 					</div>
-					<PitaInSection section="nosotros" label="Manifiesto" message={`Acá podés leer en qué creemos y conocer a Alex y Agus, las dos personas detrás de ${displayBrand}.`} />
+					<PitaInSection section="nosotros" label="Manifiesto" message={`Acá podés leer en qué creemos y conocer a Alex y Agus, las dos personas detrás de ${siteConfig.editorialName}`} />
 				</div>
 				<div className="manifesto-editorial">
-					<h3 className="manifesto-lead">En Budare apostamos por las ideas propias, la creatividad y las conexiones reales.</h3>
+					<h3 className="manifesto-lead">En {siteConfig.editorialName} apostamos por las ideas propias, la creatividad y las conexiones reales.</h3>
 					<div className="manifesto-image" data-scroll-reveal>
 						<Image src={manifestoPhoto} alt="Agus y Alex en una mesa de restaurante" fill sizes="(max-width: 930px) 94vw, 860px" />
 					</div>
 					<div className="manifesto-copy" data-scene-items>
+						<p>Nuestra forma de trabajar parte de la <span className="brand-underline">inteligencia artesanal</span>: darle tiempo a las ideas, cuidar los detalles y encontrar aquello que hace que cada marca tenga algo propio para contar.</p>
 						{manifesto.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
 					</div>
 				</div>
@@ -839,8 +846,13 @@ export default function Home() {
 				</p>
 				<div className="team-grid" data-scene-items data-horizontal-reveal>
 					<article className="team-card" data-scroll-reveal>
-						<div className="portrait">
+						<div className="portrait portrait--alex">
 							<Image src="/images/team/alex.webp" alt="Alex" fill sizes="(max-width: 680px) 94vw, 46vw" />
+							<div className="portrait-details" aria-hidden="true">
+								<span className="portrait-orbit" />
+								<span className="portrait-burst" />
+								<span className="portrait-checker" />
+							</div>
 						</div>
 						<div>
 							<h3>Alex</h3>
@@ -849,8 +861,13 @@ export default function Home() {
 						</div>
 					</article>
 					<article className="team-card" data-scroll-reveal>
-						<div className="portrait">
+						<div className="portrait portrait--agus">
 							<Image src="/images/team/agustina.webp" alt="Agus" fill sizes="(max-width: 680px) 94vw, 46vw" />
+							<div className="portrait-details" aria-hidden="true">
+								<span className="portrait-orbit" />
+								<span className="portrait-burst" />
+								<span className="portrait-checker" />
+							</div>
 						</div>
 						<div>
 							<h3>Agus</h3>

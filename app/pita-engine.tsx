@@ -97,9 +97,9 @@ export function PitaEngine({
 						</g>
 						<path data-part="body" className="engine-dough" d={arepa} strokeWidth="4.4" />
 						<g clipPath={`url(#${bodyClip})`} strokeWidth="2.5">
-							<path d="M64 135Q72 180 113 194Q172 213 228 171L229 226H62Z" fill="#d48c55" stroke="none" opacity=".56" />
+							<path d="M64 135Q72 180 113 194Q172 213 228 171L229 226H62Z" fill="var(--brand-hazelnut)" stroke="none" opacity=".56" />
 							<path d="M83 111Q93 83 119 71Q109 80 102 96Q94 114 90 129Q82 126 83 111Z" fill="var(--brand-secondary)" opacity=".62" stroke="none" />
-							<path d="M90 154l7-4m18 13 5-4m81-12 8-4m-6 18 5-4" fill="none" stroke="#a76d43" />
+							<path d="M90 154l7-4m18 13 5-4m81-12 8-4m-6 18 5-4" fill="none" stroke="#D7983F" />
 							<path data-part="ribbon-band" className="engine-salmon" d="M68 173Q148 197 231 171L231 185Q152 205 68 188Z" />
 							<g data-part="apron">
 								<path className="engine-cream" d="M108 168Q115 160 122 173Q154 182 185 171Q193 160 201 168L207 226L98 227Z" strokeWidth="3.4" />
@@ -117,9 +117,9 @@ export function PitaEngine({
 						</g>
 						<g data-part="filling">
 							<path fill="var(--brand-sweet-lime)" d="M75 101Q64 91 71 79Q68 63 88 59Q90 42 109 43Q109 27 132 27Q132 10 156 11Q179 11 186 31Q202 25 214 39Q234 41 237 57Q248 65 243 79L232 94Q219 73 199 67Q168 57 142 67Q100 76 75 101Z" />
-							<path fill="#e7e980" stroke="none" d="M137 26Q155 12 172 25Q158 23 149 35ZM78 78Q85 65 99 68L88 78ZM213 44Q227 44 233 59L220 54Z" />
+							<path fill="var(--brand-accent)" stroke="none" d="M137 26Q155 12 172 25Q158 23 149 35ZM78 78Q85 65 99 68L88 78ZM213 44Q227 44 233 59L220 54Z" />
 							<path className="engine-cream" d="M72 98Q69 89 83 83Q77 77 92 69Q92 62 108 57Q109 49 127 48Q132 36 151 37Q162 29 178 37Q195 31 210 42Q223 41 227 48Q234 52 225 57Q238 60 242 70Q244 78 235 79Q224 75 214 67Q200 65 189 62Q175 67 164 63Q149 61 135 72Q122 82 109 79Q98 89 87 88Q81 102 72 98Z" />
-							<path d="M104 71q11 1 20-7m5-8q11-1 16-7m25 2q11-6 25-4m17 8 11 5" fill="none" stroke="#a76d43" strokeWidth="2" />
+							<path d="M104 71q11 1 20-7m5-8q11-1 16-7m25 2q11-6 25-4m17 8 11 5" fill="none" stroke="#D7983F" strokeWidth="2" />
 						</g>
 						<g data-part="face">
 							<path d="M108 105Q119 95 132 103m48-4q11-12 24-5" fill="none" strokeWidth="4.5" />
